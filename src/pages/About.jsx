@@ -6,6 +6,7 @@ import tisanes from "../assets/images/Tisanes.webp";
 import artisanat from "../assets/images/Artisanat.webp";
 import ateliers from "../assets/images/Atelier.webp";
 import Calamintha_officinalis from "../assets/images/Calamintha_officinalis.webp";
+import SectionNav from "../components/SectionNav";
 
 const activities = [
   {
@@ -39,10 +40,20 @@ const activities = [
 ];
 
 export default function About() {
+  const sections = [
+    { id: "presentation", label: "Présentation" },
+    { id: "activites", label: "Mes activités" },
+    { id: "pourquoi", label: "Pourquoi ce nom ?" },
+  ];
+
   return (
     <main className="text-[#53604D]">
+      <SectionNav items={sections} />
       {/* À PROPOS */}
-      <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
+      <section
+        id="presentation"
+        className="scroll-mt-22 max-w-6xl mx-auto px-6 pt-8 pb-16 sm:py-16 md:py-20"
+      >
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-serif italic text-[#354B38]">
             À propos de Calaminthus
@@ -108,7 +119,10 @@ export default function About() {
       </section>
 
       {/* ACTIVITÉS */}
-      <section className="bg-[#F4F4ED] py-16 md:py-20">
+      <section
+        id="activites"
+        className="scroll-mt-32 bg-[#F4F4ED] pb-16 md:py-20"
+      >
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
@@ -141,7 +155,10 @@ export default function About() {
       </section>
 
       {/* POURQUOI CALAMINTHUS */}
-      <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
+      <section
+        id="pourquoi"
+        className="scroll-mt-32 max-w-6xl mx-auto px-6 pb-16 md:py-20"
+      >
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif italic text-[#354B38]">
             Pourquoi Calaminthus ?

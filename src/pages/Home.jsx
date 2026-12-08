@@ -38,7 +38,7 @@ export default function Home() {
             <img
               src={logo}
               alt="Logo Calaminthus"
-              className="w-24 h-24 mx-auto mb-8"
+              className="w-auto h-24 mx-auto mb-8"
             />
 
             <h1 className="text-4xl md:text-6xl font-serif italic text-[#354B38] leading-tight">
@@ -103,13 +103,6 @@ export default function Home() {
               "Contribuer au bien-être grâce aux plantes est une joie et un
               privilège."
             </p>
-
-            <Link
-              to="/a-propos"
-              className="inline-block mt-7 text-sm font-medium text-[#354B38] border-b border-[#657653] pb-1 hover:text-[#82916A] transition-colors"
-            >
-              En savoir plus sur Calaminthus →
-            </Link>
           </div>
 
           <div>
@@ -204,10 +197,10 @@ export default function Home() {
           </p>
 
           <Link
-            to="/a-propos"
+            to="/contact"
             className="inline-block mt-8 px-8 py-3 rounded-full bg-[#E7E8DC] text-[#354B38] text-sm font-medium hover:bg-white transition-colors"
           >
-            Découvrir Calaminthus
+            Me contacter
           </Link>
         </div>
       </section>

@@ -1,13 +1,27 @@
 import tisanesImage from "../assets/images/Tisanes.webp";
-
 import TeaCard from "../components/TeaCard";
 import { teas, plants } from "../data/teas";
+import { Link } from "react-router";
+import SectionNav from "../components/SectionNav";
 
 export default function Tisanes() {
+  const sections = [
+    { id: "presentation", label: "Présentation" },
+    { id: "fabrication", label: "Fabrication" },
+    { id: "tarifs", label: "Tarifs" },
+    { id: "melanges", label: "Mes mélanges" },
+    { id: "sur-mesure", label: "Sur mesure" },
+    { id: "plantes", label: "Les plantes" },
+  ];
   return (
     <main className="text-[#53604D]">
-      {/* INTRODUCTION */}
-      <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
+      <SectionNav items={sections} />
+
+      {/* PRESENTATION */}
+      <section
+        id="presentation"
+        className="scroll-mt-22 max-w-6xl mx-auto px-6 py-16 md:py-20"
+      >
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-serif italic text-[#354B38]">
             Les tisanes de Calaminthus
@@ -62,8 +76,8 @@ export default function Tisanes() {
         </div>
       </section>
 
-      {/* ENGAGEMENTS */}
-      <section className="bg-[#F4F4ED] py-14">
+      {/* FABRICATION */}
+      <section id="fabrication" className="scroll-mt-18 bg-[#F4F4ED] py-14">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-serif text-[#354B38]">
@@ -134,7 +148,10 @@ export default function Tisanes() {
       </section>
 
       {/* TARIFS */}
-      <section className="max-w-4xl mx-auto px-6 py-14">
+      <section
+        id="tarifs"
+        className="scroll-mt-32 max-w-4xl mx-auto px-6 py-14"
+      >
         <div className="rounded-2xl border border-[#D8DDCE] bg-[#E7E8DC] p-7 md:p-9 text-center">
           <h2 className="text-2xl font-serif text-[#354B38]">Les tarifs</h2>
 
@@ -163,7 +180,10 @@ export default function Tisanes() {
       </section>
 
       {/* COLLECTION DE TISANES */}
-      <section className="max-w-6xl mx-auto px-6 py-14 md:py-16">
+      <section
+        id="melanges"
+        className="scroll-mt-18 max-w-6xl mx-auto px-6 py-14 md:py-16"
+      >
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
             Découvrez mes mélanges
@@ -190,7 +210,10 @@ export default function Tisanes() {
       </section>
 
       {/* TISANES SUR MESURE */}
-      <section className="bg-[#F4F4ED] py-16 md:py-20">
+      <section
+        id="sur-mesure"
+        className="scroll-mt-32 bg-[#F4F4ED] py-16 md:py-20"
+      >
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-serif italic text-[#354B38]">
             Une tisane sur mesure ?
@@ -208,11 +231,20 @@ export default function Tisanes() {
             parler : je serai ravie d'imaginer et de composer une tisane
             spécialement pour vous !
           </p>
+          <Link
+            to="/contact"
+            className="inline-block mt-8 px-8 py-3 rounded-full bg-[#354B38] text-white text-sm font-medium hover:bg-[#657653] transition-colors"
+          >
+            Me contacter
+          </Link>
         </div>
       </section>
 
       {/* PLANTES RÉCOLTÉES */}
-      <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
+      <section
+        id="plantes"
+        className="scroll-mt-18 max-w-6xl mx-auto px-6 py-16 md:py-20"
+      >
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
             Les plantes que je récolte
