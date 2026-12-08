@@ -1,9 +1,21 @@
+import { BrowserRouter, Routes, Route } from "react-router";
+
+import MainLayout from "./layouts/MainLayout";
+
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Tisanes from "./pages/Tisanes";
+
 export default function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-950">
-      <h1 className="text-4xl font-bold text-white">
-        React + Vite + Tailwind CSS 🚀
-      </h1>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/a-propos" element={<About />} />
+          <Route path="/tisanes" element={<Tisanes />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
