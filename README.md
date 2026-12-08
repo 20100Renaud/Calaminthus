@@ -14,3 +14,10 @@ Site vitrine pour une Praticienne en herboristerie & créatrice de tisanes sur-m
 npm run dev
 ```
 
+```
+npm run build
+```
+
+```
+npm run deploy
+```
