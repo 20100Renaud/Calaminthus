@@ -8,7 +8,7 @@ import Tisanes from "./pages/Tisanes";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/Calaminthus">
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
