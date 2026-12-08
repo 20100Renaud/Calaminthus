@@ -20,6 +20,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Build
+        run: npm run build
+        env:
+          VITE_BASE_PATH: /Calaminthus/
+          
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
