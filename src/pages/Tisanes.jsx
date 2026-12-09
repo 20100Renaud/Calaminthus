@@ -20,7 +20,7 @@ export default function Tisanes() {
       {/* PRESENTATION */}
       <section
         id="presentation"
-        className="scroll-mt-22 max-w-6xl mx-auto px-6 py-16 md:py-20"
+        className="md:scroll-mt-12 max-w-6xl mx-auto px-6 py-16 md:py-20"
       >
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-serif italic text-[#354B38]">
@@ -77,7 +77,7 @@ export default function Tisanes() {
       </section>
 
       {/* FABRICATION */}
-      <section id="fabrication" className="scroll-mt-18 bg-[#F4F4ED] py-14">
+      <section id="fabrication" className="md:scroll-mt-12 bg-[#F4F4ED] py-14">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-serif text-[#354B38]">
@@ -123,7 +123,7 @@ export default function Tisanes() {
             </div>
           </div>
 
-          <div className="max-w-3xl mx-auto mt-12 space-y-3 text-sm leading-relaxed">
+          <div className="max-w-xl mx-auto mt-12 space-y-3 text-sm leading-relaxed text-center">
             <p>
               Le volume des récoltes étant très limité, Calaminthus ne dispose
               pas de certification biologique, mais s'engage à respecter des
@@ -150,7 +150,7 @@ export default function Tisanes() {
       {/* TARIFS */}
       <section
         id="tarifs"
-        className="scroll-mt-32 max-w-4xl mx-auto px-6 py-14"
+        className="scroll-mt-18 max-w-4xl mx-auto px-6 py-14"
       >
         <div className="rounded-2xl border border-[#D8DDCE] bg-[#E7E8DC] p-7 md:p-9 text-center">
           <h2 className="text-2xl font-serif text-[#354B38]">Les tarifs</h2>
@@ -179,10 +179,10 @@ export default function Tisanes() {
         </div>
       </section>
 
-      {/* COLLECTION DE TISANES */}
+      {/* MELANGES */}
       <section
         id="melanges"
-        className="scroll-mt-18 max-w-6xl mx-auto px-6 py-14 md:py-16"
+        className="md:scroll-mt-18 max-w-6xl mx-auto px-6 py-14 md:py-16"
       >
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
@@ -212,7 +212,7 @@ export default function Tisanes() {
       {/* TISANES SUR MESURE */}
       <section
         id="sur-mesure"
-        className="scroll-mt-32 bg-[#F4F4ED] py-16 md:py-20"
+        className="scroll-mt-12 md:scroll-mt-32 bg-[#F4F4ED] py-16 md:py-20"
       >
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-serif italic text-[#354B38]">
@@ -243,7 +243,7 @@ export default function Tisanes() {
       {/* PLANTES RÉCOLTÉES */}
       <section
         id="plantes"
-        className="scroll-mt-18 max-w-6xl mx-auto px-6 py-16 md:py-20"
+        className="md:scroll-mt-12 max-w-6xl mx-auto px-6 py-16 md:py-20"
       >
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">

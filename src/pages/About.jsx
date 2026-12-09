@@ -52,7 +52,7 @@ export default function About() {
       {/* À PROPOS */}
       <section
         id="presentation"
-        className="scroll-mt-22 max-w-6xl mx-auto px-6 pt-8 pb-16 sm:py-16 md:py-20"
+        className="scroll-mt-12 max-w-6xl mx-auto px-6 pt-8 pb-16 sm:py-16 md:py-20"
       >
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-serif italic text-[#354B38]">
@@ -121,7 +121,7 @@ export default function About() {
       {/* ACTIVITÉS */}
       <section
         id="activites"
-        className="scroll-mt-32 bg-[#F4F4ED] pb-16 md:py-20"
+        className="scroll-mt-12 bg-[#F4F4ED] pb-16 md:py-20"
       >
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
@@ -157,7 +157,7 @@ export default function About() {
       {/* POURQUOI CALAMINTHUS */}
       <section
         id="pourquoi"
-        className="scroll-mt-32 max-w-6xl mx-auto px-6 pb-16 md:py-20"
+        className="scroll-mt-12 max-w-6xl mx-auto px-6 pb-16 md:py-20"
       >
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif italic text-[#354B38]">
