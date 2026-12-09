@@ -17,7 +17,7 @@ export default function SectionNav({ openMenu, setOpenMenu }) {
     setActiveSection(items[0]?.id ?? null);
   }, [items]);
 
-  // Affichage des commandes flottantes
+  // Gestion des commandes flottantes mobiles
   useEffect(() => {
     const handleScroll = () => {
       const shouldShow = window.scrollY > 150;
@@ -98,23 +98,18 @@ export default function SectionNav({ openMenu, setOpenMenu }) {
 
   return (
     <>
-      {/* Navigation classique desktop */}
+      {/* Navigation secondaire desktop */}
       {hasSections && (
         <nav
-          aria-label="Sections"
-          className="hidden sm:block sticky top-[50px] z-40 w-full bg-[#F4F4ED]/95 border-b border-[#D8DDCE] shadow-xl"
+          aria-label="Navigation des sections"
+          className="
+            hidden sm:block sticky top-[52px] z-40 w-full
+            bg-[#F4F4ED]/95
+            border-b border-[#D8DDCE]
+            shadow-xl
+          "
         >
           <div className="relative max-w-6xl mx-auto px-2 sm:px-4 py-2 sm:py-3">
-            {showControls && (
-              <button
-                onClick={goToTop}
-                aria-label="Retour en haut"
-                className="hidden sm:flex absolute right-4 bottom-3 p-2 rounded-full text-[#354B38] hover:bg-[#E7E8DC]"
-              >
-                <ArrowUp size={18} />
-              </button>
-            )}
-
             <div className="flex flex-wrap items-center justify-center gap-2">
               {items.map((item) => (
                 <NavButton
@@ -140,11 +135,10 @@ export default function SectionNav({ openMenu, setOpenMenu }) {
         </nav>
       )}
 
-      {/* Fond flouté */}
+      {/* Fond flouté mobile */}
       {hasSections && isOpen && showControls && (
-        <button
-          type="button"
-          aria-label="Fermer la navigation des sections"
+        <div
+          aria-hidden="true"
           onClick={() => setOpenMenu(null)}
           className="sm:hidden fixed inset-0 z-[50] bg-black/20 backdrop-blur-sm"
         />
@@ -152,18 +146,28 @@ export default function SectionNav({ openMenu, setOpenMenu }) {
 
       {/* Navigation flottante mobile */}
       <div
-        className={`sm:hidden fixed left-4 right-4 z-[60] transition-all duration-300 ease-out ${
-          showControls
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 translate-y-8 pointer-events-none"
-        }`}
+        className={`
+          sm:hidden fixed left-4 right-4 z-[60]
+          transition-all duration-300 ease-out
+          ${
+            showControls
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-8 pointer-events-none"
+          }
+        `}
         style={{
           bottom: "max(16px, env(safe-area-inset-bottom))",
         }}
       >
         {/* Menu des sections */}
         {hasSections && isOpen && (
-          <div className="mb-3 max-h-[60vh] overflow-y-auto rounded-2xl border border-[#D8DDCE] bg-[#F4F4ED] p-3 shadow-xl">
+          <div
+            className="
+            mb-3 max-h-[60vh] overflow-y-auto
+            rounded-2xl border border-[#D8DDCE]
+            bg-[#F4F4ED] p-3 shadow-xl
+          "
+          >
             <div className="flex items-center justify-between mb-3 px-1">
               <p className="font-serif italic font-semibold text-[#354B38]">
                 Sections
@@ -197,7 +201,12 @@ export default function SectionNav({ openMenu, setOpenMenu }) {
         )}
 
         {/* Barre flottante */}
-        <div className="flex items-center justify-between gap-3 rounded-full bg-[#354B38] p-2 shadow-lg">
+        <div
+          className="
+          flex items-center justify-between gap-3
+          rounded-full bg-[#354B38] p-2 shadow-lg
+        "
+        >
           <button
             onClick={() => {
               if (!hasSections) {
@@ -215,7 +224,12 @@ export default function SectionNav({ openMenu, setOpenMenu }) {
                   : "Afficher les sections"
                 : "Retour en haut de page"
             }
-            className="flex flex-1 items-center justify-center gap-2 px-4 py-2 rounded-full text-white font-medium text-sm hover:bg-white/10 transition-colors"
+            className="
+              flex flex-1 items-center justify-center gap-2
+              px-4 py-2 rounded-full
+              text-white font-medium text-sm
+              hover:bg-white/10 transition-colors
+            "
           >
             {hasSections ? (
               <>
@@ -225,9 +239,10 @@ export default function SectionNav({ openMenu, setOpenMenu }) {
 
                 <ChevronUp
                   size={17}
-                  className={`transition-transform duration-300 ${
-                    isOpen ? "rotate-180" : ""
-                  }`}
+                  className={`
+                    transition-transform duration-300
+                    ${isOpen ? "rotate-180" : ""}
+                  `}
                 />
               </>
             ) : (
@@ -244,7 +259,12 @@ export default function SectionNav({ openMenu, setOpenMenu }) {
             onClick={goToTop}
             aria-label="Retour en haut de page"
             title="Retour en haut"
-            className="flex items-center justify-center w-10 h-10 rounded-full bg-[#F4F4ED] text-[#354B38] hover:bg-[#E7E8DC] transition-colors"
+            className="
+              flex items-center justify-center
+              w-10 h-10 rounded-full
+              bg-[#F4F4ED] text-[#354B38]
+              hover:bg-[#E7E8DC] transition-colors
+            "
           >
             <ArrowUp size={20} />
           </button>

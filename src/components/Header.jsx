@@ -17,12 +17,16 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
   const location = useLocation();
   const isHome = location.pathname === "/";
 
+  // Ombre uniquement si aucune navigation de sections n'existe
+  const navShadow = hasSections ? "" : "shadow-md border-b border-[#D8DDCE]";
+
   const toggleMenu = () => {
     setOpenMenu(isOpen ? null : "main");
   };
 
   const closeMenu = () => setOpenMenu(null);
 
+  // Gestion de la navigation flottante
   useEffect(() => {
     const handleScroll = () => {
       const shouldShow = window.scrollY > 150;
@@ -31,8 +35,8 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
         previous === shouldShow ? previous : shouldShow,
       );
 
-      if (!shouldShow && isOpen) {
-        setOpenMenu(null);
+      if (!shouldShow) {
+        setOpenMenu((current) => (current === "main" ? null : current));
       }
     };
 
@@ -40,18 +44,21 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
       passive: true,
     });
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isOpen, setOpenMenu]);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [setOpenMenu]);
 
   return (
     <header className="relative w-full bg-[#F4F4ED]">
-      {/* Logo et présentation animé */}
+      {/* Logo et présentation */}
       <div
         aria-hidden={isHome}
         inert={isHome}
         className={`
-          bg-[#F4F4ED]
-          overflow-hidden
+          bg-[#F4F4ED] overflow-hidden
           sm:transition-[max-height,opacity,transform]
           sm:duration-500
           ${
@@ -62,8 +69,7 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
         `}
       >
         <div className="mx-auto py-3 sm:py-5 bg-[#F4F4ED] border-b border-[#D8DDCE]">
-          <div className="flex items-center flex-col sm:flex-1">
-            {/* Logo */}
+          <div className="flex flex-col sm:flex-row items-center sm:items-end sm:gap-4 justify-center">
             <NavLink
               to="/"
               aria-label="Retour à l'accueil"
@@ -77,21 +83,16 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
               />
             </NavLink>
 
-            {/* Séparation */}
-            <div className="flex items-center justify-center gap-2">
+            <div className="sm:hidden flex items-center justify-center gap-2">
               <span className="w-7 h-px bg-[#A4AD91]" />
-
               <span className="text-[#657653] text-xs">✧</span>
-
               <span className="w-7 h-px bg-[#A4AD91]" />
             </div>
 
-            {/* Slogan */}
             <div className="text-center font-serif text-[#354B38] leading-tight">
               <p className="text-sm sm:text-base md:text-lg italic tracking-wide">
                 La nature en infusion,
               </p>
-
               <p className="text-sm sm:text-base md:text-lg italic tracking-wide">
                 le bien-être en harmonie.
               </p>
@@ -100,40 +101,64 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
         </div>
       </div>
 
-      {/* Navigation desktop */}
-      <nav
-        className={`
-          hidden sm:flex items-center justify-center gap-3
-          bg-[#F4F4ED]/95 border-b border-[#D8DDCE] py-2
-          transition-shadow duration-300
-          ${hasSections ? "shadow-none" : "shadow-md"}
-          ${showFloatingMenu ? "fixed top-0 left-0 right-0 z-50" : "relative w-full"}
-        `}
-      >
-        <NavLink to="/" end>
-          {({ isActive }) => (
-            <NavButton
-              active={isActive}
-              size="desktop"
-              variant="desktop"
-              aria-label="Accueil"
-              title="Accueil"
-            >
-              <House size={19} strokeWidth={2} />
-            </NavButton>
-          )}
-        </NavLink>
-
-        {links.map((link) => (
-          <NavLink key={link.path} to={link.path}>
+      {/* Navigation principale desktop */}
+      <div className="hidden sm:block h-[52px]">
+        <nav
+          aria-label="Navigation principale"
+          className={`
+            flex items-center justify-center gap-3
+            bg-[#F4F4ED]/95 py-2
+            transition-shadow duration-300
+            ${navShadow}
+            ${
+              showFloatingMenu
+                ? "fixed top-0 left-0 right-0 z-50"
+                : "relative w-full"
+            }
+          `}
+        >
+          <NavLink to="/" end>
             {({ isActive }) => (
-              <NavButton active={isActive} size="desktop" variant="desktop">
-                {link.name}
+              <NavButton
+                active={isActive}
+                size="desktop"
+                variant="desktop"
+                aria-label="Accueil"
+                title="Accueil"
+              >
+                <House size={19} strokeWidth={2} />
               </NavButton>
             )}
           </NavLink>
-        ))}
-      </nav>
+
+          {links.map((link) => (
+            <NavLink key={link.path} to={link.path}>
+              {({ isActive }) => (
+                <NavButton
+                  active={isActive}
+                  size="desktop"
+                  variant="desktop"
+                  className="relative"
+                >
+                  {link.name}
+
+                  {isActive && hasSections && (
+                    <span
+                      className="
+                        absolute top-full left-1/2 -translate-x-1/2
+                        w-0 h-0
+                        border-l-[5px] border-l-transparent
+                        border-r-[5px] border-r-transparent
+                        border-t-[5px] border-t-[#354B38]
+                      "
+                    />
+                  )}
+                </NavButton>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+      </div>
 
       {/* Hamburger mobile */}
       {!isOpen && (
@@ -143,8 +168,7 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
           aria-expanded={false}
           className={`
             sm:hidden fixed top-3 right-3 z-[70]
-            p-3 rounded-full
-            transition-all duration-300
+            p-3 rounded-full transition-all duration-300
             ${
               showFloatingMenu
                 ? "bg-[#354B38] text-white shadow-lg"
@@ -169,7 +193,13 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
       {/* Menu principal mobile */}
       {isOpen && (
         <nav
-          className={`sm:hidden fixed top-4 left-4 right-4 z-[70] rounded-2xl border border-[#D8DDCE] bg-[#F4F4ED] p-3 ${hasSections ? "" : "shadow-xl"}`}
+          aria-label="Navigation principale mobile"
+          className={`
+            sm:hidden fixed top-4 left-4 right-4 z-[70]
+            rounded-2xl border border-[#D8DDCE]
+            bg-[#F4F4ED] p-3
+            ${hasSections ? "" : "shadow-xl"}
+          `}
         >
           <div className="flex items-center justify-between mb-3 px-1">
             <p className="font-serif italic font-semibold text-[#354B38]">
