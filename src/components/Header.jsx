@@ -122,14 +122,14 @@ export default function Header({ openMenu, setOpenMenu }) {
       </nav>
 
       {/* Hamburger flottant mobile */}
-      {showFloatingMenu && (
+      {showFloatingMenu && !isOpen && (
         <button
           onClick={toggleMenu}
-          aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          aria-expanded={isOpen}
+          aria-label="Ouvrir le menu"
+          aria-expanded={false}
           className="sm:hidden fixed top-3 right-3 z-[70] p-3 rounded-full bg-[#354B38] text-white shadow-lg"
         >
-          {isOpen ? <X size={23} /> : <Menu size={23} />}
+          <Menu size={23} />
         </button>
       )}
 
@@ -145,10 +145,10 @@ export default function Header({ openMenu, setOpenMenu }) {
 
       {/* Menu principal mobile */}
       {isOpen && (
-        <nav className="sm:hidden fixed top-16 left-4 right-4 z-[70] rounded-2xl border border-[#D8DDCE] bg-[#F4F4ED] p-3 shadow-xl">
+        <nav className="sm:hidden fixed top-4 left-4 right-4 z-[70] rounded-2xl border border-[#D8DDCE] bg-[#F4F4ED] p-3 shadow-xl">
           <div className="flex items-center justify-between mb-3 px-1">
             <p className="font-serif italic font-semibold text-[#354B38]">
-              Navigation principale
+              Menu
             </p>
 
             <button
