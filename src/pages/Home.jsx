@@ -40,7 +40,7 @@ export default function Home() {
   return (
     <main className="text-[#53604D]">
       {/* HERO */}
-      <section className="relative bg-[#F4F4ED]">
+      <section className="relative">
         <div className="max-w-7xl mx-auto px-6 py-16 md:py-24">
           <div className="max-w-3xl mx-auto text-center">
             <img
@@ -85,43 +85,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* INTRODUCTION */}
-      <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
-              Une passion pour le monde végétal
-            </h2>
 
-            <div className="w-12 h-px bg-[#657653] my-6" />
-
-            <p className="text-sm md:text-base leading-relaxed mb-4">
-              Observer, cultiver, identifier, récolter, transformer, dessiner...
-              Les plantes sont une source infinie d'inspiration et de
-              découvertes.
-            </p>
-
-            <p className="text-sm md:text-base leading-relaxed mb-4">
-              À travers Calaminthus, je souhaite partager cette passion et faire
-              découvrir les richesses du monde végétal, en associant
-              connaissances botaniques, savoirs herboristes et créativité.
-            </p>
-
-            <p className="font-serif italic text-lg text-[#657653] mt-6">
-              "Contribuer au bien-être grâce aux plantes est une joie et un
-              privilège."
-            </p>
-          </div>
-
-          <div>
-            <img
-              src={plantes}
-              alt="Plantes séchées et récoltes végétales"
-              className="w-full aspect-[5/4] object-cover rounded-2xl"
-            />
-          </div>
-        </div>
-      </section>
 
       {/* ACTIVITÉS */}
       <section className="bg-[#F4F4ED] py-16 md:py-20">
@@ -199,15 +163,15 @@ export default function Home() {
       </section>
 
       {/* CONTACT / CONCLUSION */}
-      <section className="bg-[#354B38] text-white py-14 md:py-16">
-        <div className="max-w-4xl mx-auto px-6 text-center">
+      <section className="bg-[#354B38] text-white pt-14 pb-8">
+        <div className="max-w-xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-serif italic">
             Une envie, une question ?
           </h2>
 
           <p className="mt-5 text-sm md:text-base leading-relaxed text-[#E7E8DC]">
-            Une question sur les plantes, une envie de tisane personnalisée ou
-            un projet de création ? Je serai ravie d'échanger avec vous !
+            Une question sur les plantes, une envie de tisane personnalisée,
+            un projet de création ou envie de participer à un atelier ? Je serai ravie d'échanger avec vous !
           </p>
 
           <Link

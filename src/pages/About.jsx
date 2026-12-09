@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useSections } from "../contexts/SectionContext";
 import Lauranne from "../assets/images/Lauranne.webp";
+import plantes from "../assets/images/Plantes_sechees.webp";
 import Calamintha_officinalis from "../assets/images/Calamintha_officinalis.webp";
 
 export default function About() {
@@ -19,12 +20,8 @@ export default function About() {
 
   return (
     <main className="text-[#53604D]">
-      {/* À PROPOS */}
-      <section
-        id="presentation"
-        className="scroll-mt-12 max-w-6xl mx-auto px-6 pt-8 pb-16 sm:py-16 md:py-20"
-      >
-        <div className="text-center mb-12">
+      <section className="max-w-6xl mx-auto px-6 py-16 md:pt-20">
+        <div className="text-center">
           <h1 className="text-4xl md:text-5xl font-serif italic text-[#354B38]">
             À propos de Calaminthus
           </h1>
@@ -35,22 +32,21 @@ export default function About() {
 
           <div className="w-16 h-px bg-[#657653] mx-auto mt-5" />
         </div>
+      </section>
 
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center md:items-start gap-10 md:gap-14">
-          {/* Portrait */}
-          <div className="my-auto w-full md:w-80 shrink-0">
-            <img
-              src={Lauranne}
-              alt="Portrait de Lauranne"
-              className="w-full max-h-[480px] object-cover rounded-2xl shadow-sm"
-            />
-          </div>
-
-          {/* Présentation */}
-          <div className="flex-1 space-y-5">
-            <h2 className="text-2xl font-serif text-[#354B38]">
-              Bonjour, je suis Lauranne !
+      {/* À PROPOS */}
+      <section
+        id="presentation"
+        className="bg-[#F4F4ED] md:scroll-mt-42 mx-auto px-6 py-16 md:pt-20 md:py-20"
+      >
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[320px_1fr] items-center gap-5 md:gap-5">
+          {/* Premier texte */}
+          <div className="space-y-5 md:col-start-2 md:row-start-1 md:pl-6">
+            <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
+              Je m'appelle Lauranne,
             </h2>
+
+            <div className="w-12 h-px bg-[#657653] my-6" />
 
             <p className="text-sm md:text-base leading-relaxed">
               Bienvenue dans l'univers de Calaminthus ! Je suis Lauranne,
@@ -61,16 +57,28 @@ export default function About() {
               J'ai toujours été passionnée par le monde végétal : admirer les
               plantes dans leur milieu naturel, faire pousser fleurs, fruits et
               légumes, identifier les plantes inconnues, découvrir leurs
-              propriétés et leurs usages, goûter les sauvageonnes, ou encore
+              propriétés et leurs usages, goûter les sauvageonnes ou encore
               m'inspirer de leur infinie diversité de couleurs, de parfums et de
-              formes pour dessiner…
+              formes pour dessiner et créer.
             </p>
+          </div>
 
-            <blockquote className="border-l-2 border-[#A5AE8B] pl-5 py-2 my-6">
+          {/* Portrait */}
+          <div className="w-full md:row-span-2 md:col-start-1 md:row-start-1">
+            <img
+              src={Lauranne}
+              alt="Portrait de Lauranne"
+              className="w-full max-h-[480px] object-cover rounded-2xl shadow-sm"
+            />
+          </div>
+
+          {/* Second texte */}
+          <div className="space-y-5 md:col-start-2 md:row-start-2 md:pl-6">
+            <blockquote className="border-l-2 border-[#A5AE8B] pl-5 py- ">
               <p className="font-serif italic text-lg text-[#657653] leading-relaxed">
-                Contribuer au bien-être des personnes grâce aux plantes est
-                ainsi devenu pour moi une véritable évidence, mais aussi une
-                joie et un privilège !
+                Contribuer au bien-être des personnes grâce aux plantes est b
+                devenu pour moi une véritable évidence mais aussi une joie et un
+                privilège !
               </p>
             </blockquote>
 
@@ -91,10 +99,10 @@ export default function About() {
       {/* POURQUOI CALAMINTHUS */}
       <section
         id="pourquoi"
-        className="scroll-mt-12 max-w-6xl mx-auto px-6 pb-16 md:py-20"
+        className="md:scroll-mt-12 max-w-6xl mx-auto px-6 py-16 md:pt-20"
       >
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-serif italic text-[#354B38]">
+          <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
             Pourquoi Calaminthus ?
           </h2>
 

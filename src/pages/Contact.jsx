@@ -2,7 +2,7 @@ export default function Contact() {
   return (
     <main className="text-[#53604D]">
       {/* INTRODUCTION */}
-      <section className="max-w-6xl mx-auto px-6 py-6 md:p-16 text-center">
+      <section className="max-w-6xl mx-auto px-6 py-6 md:pt-16 text-center">
         <h1 className="text-4xl md:text-5xl font-serif italic text-[#354B38]">
           Me contacter
         </h1>
@@ -15,24 +15,11 @@ export default function Contact() {
       </section>
 
       {/* CONTACT ET FORMULAIRE */}
-      <section className="bg-[#F4F4ED] pb-16 md:pb-20">
+      <section className="pb-16 pt-8 md:pb-20">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
             {/* INFORMATIONS */}
             <div className="space-y-8">
-              <div>
-                <h2 className="text-2xl font-serif text-[#354B38]">
-                  Prenons contact
-                </h2>
-
-                <div className="w-12 h-px bg-[#657653] my-5" />
-
-                <p className="text-sm leading-relaxed">
-                  Je suis à votre disposition concernant mes activités et vos
-                  envies.
-                </p>
-              </div>
-
               <div className="space-y-6">
                 <div>
                   <h3 className="font-serif text-lg text-[#354B38]">

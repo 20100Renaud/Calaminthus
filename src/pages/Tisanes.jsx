@@ -23,15 +23,12 @@ export default function Tisanes() {
     return () => setSections([]);
   }, []);
 
-  
+
   return (
     <main className="text-[#53604D]">
-      {/* PRESENTATION */}
-      <section
-        id="presentation"
-        className="md:scroll-mt-12 max-w-6xl mx-auto px-6 py-16 md:py-20"
-      >
-        <div className="text-center mb-12">
+      {/* TITRE */}
+      <section className="max-w-6xl mx-auto px-6 py-16 md:pt-20">
+        <div className="text-center">
           <h1 className="text-4xl md:text-5xl font-serif italic text-[#354B38]">
             Les tisanes de Calaminthus
           </h1>
@@ -42,7 +39,13 @@ export default function Tisanes() {
 
           <div className="w-16 h-px bg-[#657653] mx-auto mt-5" />
         </div>
+      </section>
 
+      {/* PRESENTATION */}
+      <section
+        id="presentation"
+        className=" bg-[#F4F4ED] scroll-mt-10 md:scroll-mt-42  mx-auto px-6 pb-16 md:py-20"
+      >
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-14">
           <div className="w-full md:w-80 shrink-0">
             <img
@@ -86,7 +89,7 @@ export default function Tisanes() {
       </section>
 
       {/* FABRICATION */}
-      <section id="fabrication" className="md:scroll-mt-12 bg-[#F4F4ED] py-14">
+      <section id="fabrication" className="md:scroll-mt-42 py-14">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-serif text-[#354B38]">
@@ -159,9 +162,9 @@ export default function Tisanes() {
       {/* TARIFS */}
       <section
         id="tarifs"
-        className="scroll-mt-18 max-w-4xl mx-auto px-6 py-14"
+        className="bg-[#F4F4ED] md:scroll-mt-42 px-6 py-16 md:pt-20 md:py-20"
       >
-        <div className="rounded-2xl border border-[#D8DDCE] bg-[#E7E8DC] p-7 md:p-9 text-center">
+        <div className=" max-w-4xl mx-auto rounded-2xl border border-[#D8DDCE] bg-[#E7E8DC] p-7 md:p-9 text-center">
           <h2 className="text-2xl font-serif text-[#354B38]">Les tarifs</h2>
 
           <p className="mt-3 text-sm">
@@ -191,7 +194,7 @@ export default function Tisanes() {
       {/* MELANGES */}
       <section
         id="melanges"
-        className="md:scroll-mt-18 max-w-6xl mx-auto px-6 py-14 md:py-16"
+        className="md:scroll-mt-30 max-w-6xl mx-auto px-6 py-14 md:py-16"
       >
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
@@ -221,7 +224,7 @@ export default function Tisanes() {
       {/* TISANES SUR MESURE */}
       <section
         id="sur-mesure"
-        className="scroll-mt-12 md:scroll-mt-32 bg-[#F4F4ED] py-16 md:py-20"
+        className="bg-[#F4F4ED] scroll-mt-12 md:scroll-mt-32 bg-[#F4F4ED] py-16 md:py-20"
       >
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-serif italic text-[#354B38]">
@@ -252,7 +255,7 @@ export default function Tisanes() {
       {/* PLANTES RÉCOLTÉES */}
       <section
         id="plantes"
-        className="md:scroll-mt-12 max-w-6xl mx-auto px-6 py-16 md:py-20"
+        className="md:scroll-mt-30 max-w-6xl mx-auto px-6 py-16 md:py-20"
       >
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
