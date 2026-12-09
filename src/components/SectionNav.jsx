@@ -102,7 +102,7 @@ export default function SectionNav({ openMenu, setOpenMenu }) {
       {hasSections && (
         <nav
           aria-label="Sections"
-          className="relative sm:sticky sm:top-0 z-40 w-full bg-[#F4F4ED]/95 border-b border-[#D8DDCE]"
+          className="hidden sm:block sticky top-[50px] z-40 w-full bg-[#F4F4ED]/95 border-b border-[#D8DDCE] shadow-xl"
         >
           <div className="relative max-w-6xl mx-auto px-2 sm:px-4 py-2 sm:py-3">
             {showControls && (

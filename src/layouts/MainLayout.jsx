@@ -7,7 +7,8 @@ import { SectionProvider, useSections } from "../contexts/SectionContext";
 
 function LayoutContent() {
   const [openMenu, setOpenMenu] = useState(null);
-  const { setSections } = useSections();
+  const { setSections, sections } = useSections();
+  const hasSections = sections.length > 0;
   const location = useLocation();
 
   useEffect(() => {
@@ -19,7 +20,14 @@ function LayoutContent() {
     <div className="min-h-screen flex flex-col">
       <ScrollToTop />
 
-      <Header openMenu={openMenu} setOpenMenu={setOpenMenu} />
+      <Header
+        openMenu={openMenu}
+        setOpenMenu={setOpenMenu}
+        hasSections={hasSections}
+      />
+
+      <SectionNav openMenu={openMenu} setOpenMenu={setOpenMenu} />
+
 
       <main className="flex-1 w-full bg-[#f4f1e7]">
         <Outlet
@@ -33,8 +41,6 @@ function LayoutContent() {
       <footer className="pt-6 pb-20 sm:pb-6 text-center text-sm text-gray-500 bg-[#f4f1e7]">
         Calaminthus © 2026 - Tous droits réservés
       </footer>
-
-      <SectionNav openMenu={openMenu} setOpenMenu={setOpenMenu} />
     </div>
   );
 }
