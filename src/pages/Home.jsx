@@ -3,6 +3,7 @@ import logo from "../assets/logos/Logo.webp";
 import plantes from "../assets/images/Plantes_sechees.webp";
 import tisanes from "../assets/images/Tisanes.webp";
 import ateliers from "../assets/images/Atelier.webp";
+import artisanat from "../assets/images/Artisanat.webp";
 
 const activities = [
   {
@@ -23,8 +24,15 @@ const activities = [
     title: "Créations artisanales",
     description:
       "Des objets faits main, des illustrations et des créations inspirées par le monde végétal.",
-    image: ateliers,
+    image: artisanat,
     link: "/a-propos",
+  },
+  {
+    title: "Activités sur mesure",
+    description:
+      "Tisanes personnalisées, ateliers, balades botaniques, illustrations et créations sur mesure.",
+    image: ateliers,
+    imageAlt: "Atelier autour des plantes",
   },
 ];
 
@@ -120,7 +128,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
-              Mon univers végétal
+              Mes activités
             </h2>
 
             <p className="mt-4 text-sm uppercase tracking-widest text-[#657653]">
@@ -128,9 +136,15 @@ export default function Home() {
             </p>
 
             <div className="w-16 h-px bg-[#657653] mx-auto mt-5" />
+
+            <p className="max-w-2xl mx-auto mt-6 text-sm leading-relaxed">
+              À travers Calaminthus, je vous propose différentes façons de
+              découvrir, d'apprécier et de partager les richesses du monde
+              végétal.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {activities.map((activity) => (
               <article
                 key={activity.title}

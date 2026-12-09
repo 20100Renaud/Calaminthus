@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router";
-import { House, Menu, X } from "lucide-react";
+import { House, Menu, X, ArrowUp } from "lucide-react";
 import logo from "../assets/logos/Logo.webp";
 import NavButton from "./NavButton";
 
@@ -157,6 +157,31 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
               )}
             </NavLink>
           ))}
+
+          {showFloatingMenu && (
+            <button
+              type="button"
+              onClick={() =>
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                })
+              }
+              aria-label="Retour en haut de page"
+              title="Retour en haut"
+              className="
+                  absolute right-6
+                  flex items-center justify-center
+                  w-9 h-9 rounded-full
+                  text-[#354B38]
+                  hover:bg-[#E7E8DC]
+                  transition-colors duration-300
+                  cursor-pointer
+                "
+            >
+              <ArrowUp size={20} strokeWidth={2} />
+            </button>
+          )}
         </nav>
       </div>
 

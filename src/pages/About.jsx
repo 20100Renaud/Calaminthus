@@ -1,50 +1,13 @@
 import { useEffect } from "react";
 import { useSections } from "../contexts/SectionContext";
-import ActivityCard from "../components/ActivityCard";
 import Lauranne from "../assets/images/Lauranne.webp";
-import herboristerie from "../assets/images/Plantes_sechees.webp";
-import tisanes from "../assets/images/Tisanes.webp";
-import artisanat from "../assets/images/Artisanat.webp";
-import ateliers from "../assets/images/Atelier.webp";
 import Calamintha_officinalis from "../assets/images/Calamintha_officinalis.webp";
-
-const activities = [
-  {
-    title: "Herboristerie",
-    description:
-      "Séances de conseil en phytothérapie, en personne ou par visioconférence.",
-    image: herboristerie,
-    imageAlt: "Plantes séchées utilisées en herboristerie",
-  },
-  {
-    title: "Création de tisanes",
-    description:
-      "Des mélanges artisanaux réalisés à partir de plantes sauvages locales ou cultivées dans mon petit jardin.",
-    image: tisanes,
-    imageAlt: "Tisanes et mélanges de plantes",
-  },
-  {
-    title: "Créations artisanales",
-    description:
-      "Cartes postales, créations au crochet et autres objets faits main.",
-    image: artisanat,
-    imageAlt: "Créations artisanales Calaminthus",
-  },
-  {
-    title: "Activités sur mesure",
-    description:
-      "Tisanes personnalisées, ateliers, balades botaniques, illustrations et créations sur mesure.",
-    image: ateliers,
-    imageAlt: "Atelier autour des plantes",
-  },
-];
 
 export default function About() {
   const { setSections } = useSections();
 
   const sections = [
     { id: "presentation", label: "Présentation" },
-    { id: "activites", label: "Mes activités" },
     { id: "pourquoi", label: "Pourquoi ce nom ?" },
   ];
 
@@ -121,42 +84,6 @@ export default function About() {
               l'École Lyonnaise des Plantes Médicinales et des Savoirs Naturels,
               à l'issue d'un cursus varié et exigeant de trois ans.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ACTIVITÉS */}
-      <section
-        id="activites"
-        className="scroll-mt-12 bg-[#F4F4ED] pb-16 md:py-20"
-      >
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
-              Mes activités
-            </h2>
-
-            <p className="mt-4 text-sm tracking-widest uppercase text-[#657653]">
-              Des plantes sous toutes leurs formes
-            </p>
-
-            <div className="w-16 h-px bg-[#657653] mx-auto mt-5" />
-
-            <p className="max-w-2xl mx-auto mt-6 text-sm leading-relaxed">
-              À travers Calaminthus, je vous propose différentes façons de
-              découvrir, d'apprécier et de partager les richesses du monde
-              végétal.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
-            {activities.map((activity) => (
-              <ActivityCard
-                key={activity.title}
-                {...activity}
-                className="h-full"
-              />
-            ))}
           </div>
         </div>
       </section>
