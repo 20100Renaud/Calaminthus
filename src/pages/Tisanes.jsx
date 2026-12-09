@@ -1,10 +1,13 @@
+import { useEffect } from "react";
+import { useSections } from "../contexts/SectionContext";
 import tisanesImage from "../assets/images/Tisanes.webp";
 import TeaCard from "../components/TeaCard";
 import { teas, plants } from "../data/teas";
 import { Link } from "react-router";
-import SectionNav from "../components/SectionNav";
 
 export default function Tisanes() {
+  const { setSections } = useSections();
+
   const sections = [
     { id: "presentation", label: "Présentation" },
     { id: "fabrication", label: "Fabrication" },
@@ -13,10 +16,16 @@ export default function Tisanes() {
     { id: "sur-mesure", label: "Sur mesure" },
     { id: "plantes", label: "Les plantes" },
   ];
+
+  useEffect(() => {
+    setSections(sections);
+
+    return () => setSections([]);
+  }, []);
+
+  
   return (
     <main className="text-[#53604D]">
-      <SectionNav items={sections} />
-
       {/* PRESENTATION */}
       <section
         id="presentation"

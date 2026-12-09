@@ -1,12 +1,21 @@
 import { useEffect, useState } from "react";
-import { useOutletContext } from "react-router";
+import NavButton from "./NavButton";
 import { ArrowUp, ChevronUp, List, X } from "lucide-react";
+import { useSections } from "../contexts/SectionContext";
 
-export default function SectionNav({ items }) {
-  const [activeSection, setActiveSection] = useState(items[0].id);
+export default function SectionNav({ openMenu, setOpenMenu }) {
+  const { sections: items } = useSections();
+  const hasSections = items.length > 0;
+
+  const [activeSection, setActiveSection] = useState(items[0]?.id ?? null);
   const [showControls, setShowControls] = useState(false);
-  const { openMenu, setOpenMenu } = useOutletContext();
+
   const isOpen = openMenu === "sections";
+
+  // Réinitialisation de la section active
+  useEffect(() => {
+    setActiveSection(items[0]?.id ?? null);
+  }, [items]);
 
   // Affichage des commandes flottantes
   useEffect(() => {
@@ -35,6 +44,8 @@ export default function SectionNav({ items }) {
 
   // Détection de la section active
   useEffect(() => {
+    if (!hasSections) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visibleSections = entries
@@ -62,8 +73,19 @@ export default function SectionNav({ items }) {
     });
 
     return () => observer.disconnect();
-  }, [items.map((item) => item.id).join("|")]);
+  }, [items, hasSections]);
 
+  // Retour en haut
+  const goToTop = () => {
+    setOpenMenu(null);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
+  // Navigation vers une section
   const goToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
@@ -76,54 +98,50 @@ export default function SectionNav({ items }) {
 
   return (
     <>
-      {/* Navigation classique : ordinateur et haut de page mobile */}
-      <nav
-        aria-label="Sections"
-        className="relative sm:sticky sm:top-0 z-40 w-full bg-[#F4F4ED]/95 border-b border-[#D8DDCE]"
-      >
-        <div className="relative max-w-6xl mx-auto px-2 sm:px-4 py-2 sm:py-3">
-          {showControls && (
-            <button
-              onClick={() =>
-                window.scrollTo({
-                  top: 0,
-                  behavior: "smooth",
-                })
-              }
-              aria-label="Retour en haut"
-              className="hidden sm:flex absolute right-4 bottom-3 p-2 rounded-full text-[#354B38] hover:bg-[#E7E8DC]"
-            >
-              <ArrowUp size={18} />
-            </button>
-          )}
-
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {items.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  goToSection(item.id);
-                }}
-                aria-current={
-                  activeSection === item.id ? "location" : undefined
-                }
-                className={`px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors text-center ${
-                  activeSection === item.id
-                    ? "bg-[#354B38] text-white"
-                    : "text-[#354B38] hover:bg-[#E7E8DC]"
-                }`}
+      {/* Navigation classique desktop */}
+      {hasSections && (
+        <nav
+          aria-label="Sections"
+          className="relative sm:sticky sm:top-0 z-40 w-full bg-[#F4F4ED]/95 border-b border-[#D8DDCE]"
+        >
+          <div className="relative max-w-6xl mx-auto px-2 sm:px-4 py-2 sm:py-3">
+            {showControls && (
+              <button
+                onClick={goToTop}
+                aria-label="Retour en haut"
+                className="hidden sm:flex absolute right-4 bottom-3 p-2 rounded-full text-[#354B38] hover:bg-[#E7E8DC]"
               >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </nav>
+                <ArrowUp size={18} />
+              </button>
+            )}
 
-      {/* Fond flouté lorsque les sections sont ouvertes */}
-      {isOpen && showControls && (
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {items.map((item) => (
+                <NavButton
+                  key={item.id}
+                  active={activeSection === item.id}
+                  size="desktop"
+                  variant="desktop"
+                  as="a"
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goToSection(item.id);
+                  }}
+                  aria-current={
+                    activeSection === item.id ? "location" : undefined
+                  }
+                >
+                  {item.label}
+                </NavButton>
+              ))}
+            </div>
+          </div>
+        </nav>
+      )}
+
+      {/* Fond flouté */}
+      {hasSections && isOpen && showControls && (
         <button
           type="button"
           aria-label="Fermer la navigation des sections"
@@ -132,7 +150,7 @@ export default function SectionNav({ items }) {
         />
       )}
 
-      {/* Commandes flottantes mobiles */}
+      {/* Navigation flottante mobile */}
       <div
         className={`sm:hidden fixed left-4 right-4 z-[60] transition-all duration-300 ease-out ${
           showControls
@@ -143,8 +161,8 @@ export default function SectionNav({ items }) {
           bottom: "max(16px, env(safe-area-inset-bottom))",
         }}
       >
-        {/* Panneau des sections */}
-        {isOpen && (
+        {/* Menu des sections */}
+        {hasSections && isOpen && (
           <div className="mb-3 max-h-[60vh] overflow-y-auto rounded-2xl border border-[#D8DDCE] bg-[#F4F4ED] p-3 shadow-xl">
             <div className="flex items-center justify-between mb-3 px-1">
               <p className="font-serif italic font-semibold text-[#354B38]">
@@ -162,20 +180,17 @@ export default function SectionNav({ items }) {
 
             <div className="grid grid-cols-1 gap-2">
               {items.map((item) => (
-                <button
+                <NavButton
                   key={item.id}
+                  active={activeSection === item.id}
                   onClick={() => goToSection(item.id)}
                   aria-current={
                     activeSection === item.id ? "location" : undefined
                   }
-                  className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
-                    activeSection === item.id
-                      ? "bg-[#354B38] text-white"
-                      : "bg-white text-[#354B38] hover:bg-[#E7E8DC]"
-                  }`}
+                  className="w-full"
                 >
                   {item.label}
-                </button>
+                </NavButton>
               ))}
             </div>
           </div>
@@ -185,36 +200,48 @@ export default function SectionNav({ items }) {
         <div className="flex items-center justify-between gap-3 rounded-full bg-[#354B38] p-2 shadow-lg">
           <button
             onClick={() => {
-              setOpenMenu(openMenu === "sections" ? null : "sections");
+              if (!hasSections) {
+                goToTop();
+                return;
+              }
+
+              setOpenMenu(isOpen ? null : "sections");
             }}
-            aria-expanded={isOpen}
+            aria-expanded={hasSections ? isOpen : undefined}
             aria-label={
-              isOpen ? "Fermer les sections" : "Afficher les sections"
+              hasSections
+                ? isOpen
+                  ? "Fermer les sections"
+                  : "Afficher les sections"
+                : "Retour en haut de page"
             }
             className="flex flex-1 items-center justify-center gap-2 px-4 py-2 rounded-full text-white font-medium text-sm hover:bg-white/10 transition-colors"
           >
-            {isOpen ? <X size={19} /> : <List size={19} />}
+            {hasSections ? (
+              <>
+                {isOpen ? <X size={19} /> : <List size={19} />}
 
-            {isOpen ? "Fermer" : "Sections"}
+                {isOpen ? "Fermer" : "Sections"}
 
-            <ChevronUp
-              size={17}
-              className={`transition-transform duration-300 ${
-                isOpen ? "rotate-180" : ""
-              }`}
-            />
+                <ChevronUp
+                  size={17}
+                  className={`transition-transform duration-300 ${
+                    isOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </>
+            ) : (
+              <>
+                <ArrowUp size={19} />
+                Haut de page
+              </>
+            )}
           </button>
 
           <div className="w-px h-7 bg-white/30" />
 
           <button
-            onClick={() => {
-              setOpenMenu(null);
-              window.scrollTo({
-                top: 0,
-                behavior: "smooth",
-              });
-            }}
+            onClick={goToTop}
             aria-label="Retour en haut de page"
             title="Retour en haut"
             className="flex items-center justify-center w-10 h-10 rounded-full bg-[#F4F4ED] text-[#354B38] hover:bg-[#E7E8DC] transition-colors"

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { NavLink } from "react-router";
 import { House, Menu, X } from "lucide-react";
 import logo from "../assets/logos/Logo.webp";
+import NavButton from "./NavButton";
 
 const links = [
   { name: "À propos", path: "/a-propos" },
@@ -88,35 +89,27 @@ export default function Header({ openMenu, setOpenMenu }) {
 
       {/* Navigation desktop */}
       <nav className="hidden sm:flex items-center justify-center gap-3 bg-[#F4F4ED] border-y border-[#D8DDCE] py-2">
-        <NavLink
-          to="/"
-          end
-          aria-label="Accueil"
-          title="Accueil"
-          className={({ isActive }) =>
-            `p-3 rounded-full transition-colors ${
-              isActive
-                ? "bg-[#354B38] text-white"
-                : "text-[#354B38] hover:bg-[#E7E8DC]"
-            }`
-          }
-        >
-          <House size={19} strokeWidth={2} />
+        <NavLink to="/" end>
+          {({ isActive }) => (
+            <NavButton
+              active={isActive}
+              size="desktop"
+              variant="desktop"
+              aria-label="Accueil"
+              title="Accueil"
+            >
+              <House size={19} strokeWidth={2} />
+            </NavButton>
+          )}
         </NavLink>
 
         {links.map((link) => (
-          <NavLink
-            key={link.path}
-            to={link.path}
-            className={({ isActive }) =>
-              `whitespace-nowrap px-4 md:px-5 py-2 rounded-full font-medium text-sm transition-colors ${
-                isActive
-                  ? "bg-[#354B38] text-white"
-                  : "text-[#354B38] hover:bg-[#E7E8DC]"
-              }`
-            }
-          >
-            {link.name}
+          <NavLink key={link.path} to={link.path}>
+            {({ isActive }) => (
+              <NavButton active={isActive} size="desktop" variant="desktop">
+                {link.name}
+              </NavButton>
+            )}
           </NavLink>
         ))}
       </nav>
@@ -161,20 +154,13 @@ export default function Header({ openMenu, setOpenMenu }) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <NavLink
-              to="/"
-              end
-              onClick={closeMenu}
-              className={({ isActive }) =>
-                `flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-medium text-sm ${
-                  isActive
-                    ? "bg-[#354B38] text-white"
-                    : "bg-white text-[#354B38] hover:bg-[#E7E8DC]"
-                }`
-              }
-            >
-              <House size={18} />
-              Accueil
+            <NavLink to="/" end onClick={closeMenu}>
+              {({ isActive }) => (
+                <NavButton active={isActive} className="w-full">
+                  <House size={18} />
+                  Accueil
+                </NavButton>
+              )}
             </NavLink>
 
             {links.map((link) => (
@@ -182,15 +168,12 @@ export default function Header({ openMenu, setOpenMenu }) {
                 key={link.path}
                 to={link.path}
                 onClick={closeMenu}
-                className={({ isActive }) =>
-                  `text-center px-4 py-3 rounded-xl font-medium text-sm ${
-                    isActive
-                      ? "bg-[#354B38] text-white"
-                      : "bg-white text-[#354B38] hover:bg-[#E7E8DC]"
-                  }`
-                }
               >
-                {link.name}
+                {({ isActive }) => (
+                  <NavButton active={isActive} className="w-full">
+                    {link.name}
+                  </NavButton>
+                )}
               </NavLink>
             ))}
           </div>

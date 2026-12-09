@@ -1,12 +1,12 @@
+import { useEffect } from "react";
+import { useSections } from "../contexts/SectionContext";
 import ActivityCard from "../components/ActivityCard";
-
 import Lauranne from "../assets/images/Lauranne.webp";
 import herboristerie from "../assets/images/Plantes_sechees.webp";
 import tisanes from "../assets/images/Tisanes.webp";
 import artisanat from "../assets/images/Artisanat.webp";
 import ateliers from "../assets/images/Atelier.webp";
 import Calamintha_officinalis from "../assets/images/Calamintha_officinalis.webp";
-import SectionNav from "../components/SectionNav";
 
 const activities = [
   {
@@ -40,15 +40,22 @@ const activities = [
 ];
 
 export default function About() {
+  const { setSections } = useSections();
+
   const sections = [
     { id: "presentation", label: "Présentation" },
     { id: "activites", label: "Mes activités" },
     { id: "pourquoi", label: "Pourquoi ce nom ?" },
   ];
 
+  useEffect(() => {
+    setSections(sections);
+
+    return () => setSections([]);
+  }, []);
+
   return (
     <main className="text-[#53604D]">
-      <SectionNav items={sections} />
       {/* À PROPOS */}
       <section
         id="presentation"
