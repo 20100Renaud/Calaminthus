@@ -113,7 +113,7 @@ export default function Atelier() {
             Des rencontres au rythme des saisons
           </p>
 
-          <div className="max-w-2xl mx-auto mt-8 space-y-5 text-sm md:text-base leading-relaxed">
+          <div className="max-w-xl mx-auto mt-8 space-y-5 text-sm md:text-base leading-relaxed">
             <p>
               Les ateliers sont organisés ponctuellement, en fonction des
               saisons et des thématiques proposées.

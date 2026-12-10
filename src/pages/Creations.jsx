@@ -113,7 +113,7 @@ export default function Creations() {
             Une fabrication artisanale et sensible
           </p>
 
-          <div className="max-w-2xl mx-auto mt-8 space-y-5 text-sm md:text-base leading-relaxed">
+          <div className="max-w-xl mx-auto mt-8 space-y-5 text-sm md:text-base leading-relaxed">
             <p>
               Chaque création est imaginée et réalisée à petite échelle, au gré
               des inspirations et des matières disponibles.

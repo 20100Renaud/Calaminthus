@@ -95,42 +95,42 @@ export default function Home() {
               Des plantes sous toutes leurs formes
             </p>
 
-            <p className="max-w-2xl mx-auto mt-6 text-sm md:text-base  leading-relaxed">
+            <p className="max-w-2xl mx-auto mt-6 text-sm md:text-base leading-relaxed">
               À travers Calaminthus, je vous propose différentes façons de
               découvrir, d'apprécier et de partager les richesses du monde
               végétal.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
             {activities.map((activity) => (
-              <article
+              <Link
                 key={activity.title}
-                className="colored-bloc border border-[#D8DDCE] rounded-2xl overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+                to={activity.link}
+                className="block h-full group cursor-pointer"
               >
-                <img
-                  src={activity.image}
-                  alt={activity.title}
-                  className="w-full aspect-[6/4] object-cover"
-                />
+                <article className="colored-bloc border border-[#D8DDCE] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col h-full text-center">
+                  <img
+                    src={activity.image}
+                    alt={activity.title}
+                    className="w-full aspect-[6/4] object-cover"
+                  />
 
-                <div className="p-6">
-                  <h3 className="text-xl font-serif text-[#354B38]">
-                    {activity.title}
-                  </h3>
+                  <div className="p-6 flex flex-col flex-1">
+                    <h3 className="text-xl font-serif text-[#354B38]">
+                      {activity.title}
+                    </h3>
 
-                  <p className="text-sm leading-relaxed mt-3">
-                    {activity.description}
-                  </p>
+                    <p className="text-sm leading-relaxed my-3">
+                      {activity.description}
+                    </p>
 
-                  <Link
-                    to={activity.link}
-                    className="inline-block mt-5 text-sm font-medium text-[#354B38] border-b border-[#657653] pb-1 hover:text-[#82916A] transition-colors"
-                  >
-                    En savoir plus →
-                  </Link>
-                </div>
-              </article>
+                    <span className="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-medium bg-[#354B38] text-white transition-colors group-hover:bg-[#657653] mt-auto self-center">
+                      En savoir plus
+                    </span>
+                  </div>
+                </article>
+              </Link>
             ))}
           </div>
         </div>

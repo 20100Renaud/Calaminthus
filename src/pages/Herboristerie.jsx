@@ -61,7 +61,7 @@ export default function Herboristerie() {
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-5 text-sm md:text-base leading-relaxed">
+        <div className="max-w-xl mx-auto space-y-5 text-sm md:text-base leading-relaxed text-center">
           <p>
             Chaque plante possède une histoire, des caractéristiques botaniques
             et des usages traditionnels qui lui sont propres.
@@ -97,7 +97,7 @@ export default function Herboristerie() {
             Une approche respectueuse et raisonnée
           </p>
 
-          <div className="max-w-2xl mx-auto mt-8 space-y-5 text-sm md:text-base leading-relaxed">
+          <div className="max-w-xl mx-auto mt-8 space-y-5 text-sm md:text-base leading-relaxed">
             <p>
               Les plantes sont une formidable richesse, mais leur utilisation
               demande des connaissances et de la prudence.
