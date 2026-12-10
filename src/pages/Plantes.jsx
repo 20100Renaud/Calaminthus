@@ -118,35 +118,34 @@ export default function Plantes() {
         </div>
       </section>
 
-      {/* PLANTES RÉCOLTÉES */}
+      {/* PLANTES UTILISES */}
       <section
         id="recoltes"
-        className="max-w-6xl mx-auto px-6 py-16 md:py-20 scroll-mt-30"
+        className="colored-bloc  mx-auto px-6 py-16 md:py-20 scroll-mt-30"
       >
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
-            Les plantes que j'utilise
-          </h2>
-
-          <Divider />
-
-          <p className="mt-4 text-sm tracking-widest uppercase text-[#657653]">
-            Une diversité de plantes sauvages et cultivées
-          </p>
-        </div>
-
-        <div className="rounded-2xl bg-[#E7E8DC] border border-[#D8DDCE] p-6 md:p-10">
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
-            {plants.map((plant) => (
-              <li
-                key={plant}
-                className="flex items-start gap-3 text-sm leading-relaxed"
-              >
-                <span className="text-[#82916A] mt-0.5">✿</span>
-                <span>{plant}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
+              Les plantes que j'utilise
+            </h2>
+            <Divider />
+            <p className="mt-4 text-sm tracking-widest uppercase text-[#657653]">
+              Une diversité de plantes sauvages et cultivées
+            </p>
+          </div>
+          <div className="rounded-2xl bg-[#E7E8DC] border border-[#D8DDCE] p-6 md:p-10">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
+              {plants.map((plant) => (
+                <li
+                  key={plant}
+                  className="flex items-start gap-3 text-sm leading-relaxed"
+                >
+                  <span className="text-[#82916A] mt-0.5">✿</span>
+                  <span>{plant}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
     </main>

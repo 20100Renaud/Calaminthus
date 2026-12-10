@@ -9,12 +9,10 @@ export default function Presentation({
 
   imageWidth = "max-w-90",
 }) {
-
-
   return (
     <section
       id="presentation"
-      className="bg-[#F4F4ED] scroll-mt-10 md:scroll-mt-42 mx-auto px-6 pb-16 md:py-20"
+      className="colored-bloc scroll-mt-10 md:scroll-mt-42 mx-auto px-6 pb-16 md:py-20"
     >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-14">
         {/* IMAGE */}

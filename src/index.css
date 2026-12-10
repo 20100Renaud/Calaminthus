@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+/* Fond général avec filigrane */
+.filigrane-background {
+  position: relative;
+  isolation: isolate;
+  background-color: #f4f1e7;
+}
+
+.filigrane-background::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/src/assets/images/Filigrane.webp");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: auto 85%;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Blocs avec fond transparent */
+.colored-bloc {
+  background-color: rgba(228, 232, 220, 0.4);
+}

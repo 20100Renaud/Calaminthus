@@ -48,10 +48,45 @@ export default function Tisanes() {
         quote="Des tisanes authentiques, préparées à taille humaine, pour retrouver le plaisir d'une pause parfumée et savourer les richesses de chaque saison."
       />
 
+      {/* MELANGES */}
+      <section
+        id="melanges"
+        className="mx-auto md:scroll-mt-30 mx-auto px-6 py-14 md:py-16"
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
+              Découvrez mes mélanges
+            </h2>
+            <Divider />
+            <p className="mt-4 text-sm tracking-widest uppercase text-[#657653]">
+              Une tisane pour chaque envie
+            </p>
+            <p className="max-w-2xl mx-auto mt-6 text-sm leading-relaxed">
+              Des mélanges imaginés au fil des saisons, des envies et des
+              découvertes botaniques. Chacun possède sa personnalité, ses
+              parfums et ses associations de plantes.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 items-start gap-4 lg:gap-6">
+            {teas.map((tea) => (
+              <TeaCard
+                key={tea.title}
+                tea={tea}
+                isOpen={openTea === tea.title}
+                onToggle={() =>
+                  setOpenTea(openTea === tea.title ? null : tea.title)
+                }
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* TARIFS */}
       <section
         id="tarifs"
-        className="bg-[#F4F4ED] md:scroll-mt-42 px-6 py-16 md:pt-20 md:py-20"
+        className="colored-bloc md:scroll-mt-42 px-6 py-16 md:pt-20 md:py-20"
       >
         <div className=" max-w-4xl mx-auto rounded-2xl border border-[#D8DDCE] bg-[#E7E8DC] p-7 md:p-9 text-center">
           <h2 className="text-2xl font-serif text-[#354B38]">Les tarifs</h2>
@@ -82,47 +117,10 @@ export default function Tisanes() {
         </div>
       </section>
 
-      {/* MELANGES */}
-      <section
-        id="melanges"
-        className="md:scroll-mt-30 max-w-6xl mx-auto px-6 py-14 md:py-16"
-      >
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
-            Découvrez mes mélanges
-          </h2>
-
-          <Divider />
-
-          <p className="mt-4 text-sm tracking-widest uppercase text-[#657653]">
-            Une tisane pour chaque envie
-          </p>
-
-          <p className="max-w-2xl mx-auto mt-6 text-sm leading-relaxed">
-            Des mélanges imaginés au fil des saisons, des envies et des
-            découvertes botaniques. Chacun possède sa personnalité, ses parfums
-            et ses associations de plantes.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 items-start gap-4 lg:gap-6">
-          {teas.map((tea) => (
-            <TeaCard
-              key={tea.title}
-              tea={tea}
-              isOpen={openTea === tea.title}
-              onToggle={() =>
-                setOpenTea(openTea === tea.title ? null : tea.title)
-              }
-            />
-          ))}
-        </div>
-      </section>
-
       {/* TISANES SUR MESURE */}
       <section
         id="sur-mesure"
-        className="bg-[#F4F4ED] scroll-mt-12 md:scroll-mt-32 py-16 md:py-20"
+        className="scroll-mt-12 md:scroll-mt-32 py-16 md:py-20"
       >
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-serif italic text-[#354B38]">

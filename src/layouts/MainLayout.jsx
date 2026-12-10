@@ -4,6 +4,7 @@ import Header from "../components/Header";
 import ScrollToTop from "../components/ScrollToTop";
 import SectionNav from "../components/SectionNav";
 import { SectionProvider, useSections } from "../contexts/SectionContext";
+import filigrane from "../assets/images/Filigrane.webp";
 
 function LayoutContent() {
   const [openMenu, setOpenMenu] = useState(null);
@@ -27,7 +28,7 @@ function LayoutContent() {
 
       <SectionNav openMenu={openMenu} setOpenMenu={setOpenMenu} />
 
-      <main className="flex-1 w-full bg-[#f4f1e7]">
+      <main className="filigrane-background flex-1 w-full">
         <Outlet
           context={{
             openMenu,
@@ -37,7 +38,19 @@ function LayoutContent() {
       </main>
 
       <footer className="pt-6 pb-20 sm:pb-6 text-center text-sm text-gray-500 bg-[#f4f1e7]">
-        Calaminthus © 2026 - Tous droits réservés
+        <p>
+          Calaminthus © 2026 - Tous droits réservés
+          <span className="mx-2">|</span>
+          Développé par{" "}
+          <a
+            href="https://20100renaud.github.io/lun-e/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-gray-700 hover:text-gray-900 underline underline-offset-2 transition-colors"
+          >
+            Lun-e
+          </a>
+        </p>
       </footer>
     </div>
   );

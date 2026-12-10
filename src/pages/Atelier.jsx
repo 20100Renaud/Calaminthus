@@ -100,7 +100,7 @@ export default function Atelier() {
       {/* INFORMATIONS PRATIQUES */}
       <section
         id="pratique"
-        className="bg-[#F4F4ED] px-6 py-16 md:py-20 md:scroll-mt-30"
+        className="colored-bloc px-6 py-16 md:py-20 md:scroll-mt-30"
       >
         <div className="max-w-xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">

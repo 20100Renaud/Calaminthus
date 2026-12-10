@@ -82,7 +82,7 @@ export default function Home() {
       </section>
 
       {/* ACTIVITÉS */}
-      <section className="bg-[#F4F4ED] py-16 md:py-20">
+      <section className="colored-bloc py-16 md:py-20">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
@@ -106,7 +106,7 @@ export default function Home() {
             {activities.map((activity) => (
               <article
                 key={activity.title}
-                className="bg-[#E7E8DC] border border-[#D8DDCE] rounded-2xl overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+                className="colored-bloc border border-[#D8DDCE] rounded-2xl overflow-hidden transition-transform duration-300 hover:-translate-y-1"
               >
                 <img
                   src={activity.image}
