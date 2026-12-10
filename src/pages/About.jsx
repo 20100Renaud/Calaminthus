@@ -19,7 +19,7 @@ export default function About() {
         imageAlt="Portrait de Lauranne"
         title="Je m'appelle Lauranne,"
         paragraphs={[
-          "Bienvenue dans l'univers de Calaminthus ! Je suis Lauranne, praticienne en herboristerie et créatrice de tisanes.",
+          "Bienvenue dans l'univers de Calaminthus ! Je praticienne en herboristerie et créatrice de tisanes et d'objets artisanaux.",
 
           "J'ai toujours été passionnée par le monde végétal : admirer les plantes dans leur milieu naturel, faire pousser fleurs, fruits et légumes, identifier les plantes inconnues, découvrir leurs propriétés et leurs usages, goûter les sauvageonnes ou encore m'inspirer de leur infinie diversité de couleurs, de parfums et de formes pour dessiner et créer.",
         ]}
