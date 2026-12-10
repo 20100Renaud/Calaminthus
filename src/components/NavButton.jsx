@@ -11,6 +11,7 @@ export default function NavButton({
   const sizes = {
     mobile: "px-4 py-3",
     desktop: "px-2 py-2",
+    section: "px-2 py-1",
   };
 
   return (

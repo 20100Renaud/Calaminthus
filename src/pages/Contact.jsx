@@ -1,3 +1,5 @@
+import Divider from "../components/Divider";
+
 export default function Contact() {
   return (
     <main className="text-[#53604D]">
@@ -8,16 +10,16 @@ export default function Contact() {
             {/* INFORMATIONS */}
             <div className="space-y-8">
               {/* INTRODUCTION */}
-              <section className="max-w-6xl mx-auto px-6 pb-6 md:pb-16 text-center">
+              <section className="max-w-6xl mx-auto px-6 pt-8 md:pt-20 text-center">
                 <h1 className="text-4xl md:text-5xl font-serif italic text-[#354B38]">
                   Me contacter
                 </h1>
 
+                <Divider />
+
                 <p className="mt-4 text-sm tracking-widest uppercase text-[#657653]">
                   Échangeons autour des plantes
                 </p>
-
-                <div className="w-16 h-px bg-[#657653] mx-auto mt-5" />
               </section>
 
               <div className="space-y-6">

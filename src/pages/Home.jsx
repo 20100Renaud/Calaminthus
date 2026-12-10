@@ -1,4 +1,6 @@
 import { Link } from "react-router";
+import Divider from "../components/Divider";
+import Boutons from "../components/Boutons";
 import logo from "../assets/logos/Logo.webp";
 import plantes from "../assets/images/Plantes_sechees.webp";
 import tisanes from "../assets/images/Tisanes.webp";
@@ -7,13 +9,6 @@ import artisanat from "../assets/images/Artisanat.webp";
 
 const activities = [
   {
-    title: "Herboristerie",
-    description:
-      "Des conseils personnalisés en phytothérapie pour découvrir les plantes et leurs usages traditionnels.",
-    image: plantes,
-    link: "/a-propos",
-  },
-  {
     title: "Création de tisanes",
     description:
       "Des mélanges artisanaux réalisés avec des plantes sauvages locales ou cultivées au jardin.",
@@ -21,18 +16,26 @@ const activities = [
     link: "/tisanes",
   },
   {
+    title: "Herboristerie",
+    description:
+      "Des conseils personnalisés en phytothérapie pour découvrir les plantes et leurs usages traditionnels.",
+    image: plantes,
+    link: "/herboristerie",
+  },
+
+  {
     title: "Créations artisanales",
     description:
       "Des objets faits main, des illustrations et des créations inspirées par le monde végétal.",
     image: artisanat,
-    link: "/a-propos",
+    link: "/creations",
   },
   {
     title: "Activités sur mesure",
     description:
       "Tisanes personnalisées, ateliers, balades botaniques, illustrations et créations sur mesure.",
     image: ateliers,
-    imageAlt: "Atelier autour des plantes",
+    link: "/atelier",
   },
 ];
 
@@ -48,21 +51,17 @@ export default function Home() {
               alt="Logo Calaminthus"
               className="w-auto h-24 mx-auto"
             />
-            <div className="flex items-center justify-center gap-2">
-              <span className="w-7 h-px bg-[#A4AD91]" />
-              <span className="text-[#657653] text-xs">✧</span>
-              <span className="w-7 h-px bg-[#A4AD91]" />
-            </div>
+            <Divider />
 
             <h1 className="text-4xl md:text-6xl font-serif italic text-[#354B38] leading-tight">
               Bienvenue chez Calaminthus
             </h1>
 
-            <p className="mt-5 text-sm md:text-base tracking-widest uppercase text-[#657653]">
+            <Divider />
+
+            <p className="mt-5 text-sm md:text-base tracking-widest uppercase text-[#657653] mb-4">
               La nature en infusion, le bien-être en harmonie.
             </p>
-
-            <div className="w-16 h-px bg-[#657653] mx-auto mt-6 mb-8" />
 
             <p className="text-base md:text-lg leading-relaxed">
               Un univers dédié aux plantes, à leurs multiples facettes et aux
@@ -72,19 +71,11 @@ export default function Home() {
             </p>
 
             <div className="flex flex-wrap justify-center gap-4 mt-9">
-              <Link
-                to="/a-propos"
-                className="px-7 py-3 rounded-full bg-[#354B38] text-white text-sm font-medium hover:bg-[#657653] transition-colors"
-              >
-                Découvrir mon univers
-              </Link>
+              <Boutons to="/a-propos">Découvrir mon univers</Boutons>
 
-              <Link
-                to="/tisanes"
-                className="px-7 py-3 rounded-full border border-[#657653] text-[#354B38] text-sm font-medium hover:bg-[#E7E8DC] transition-colors"
-              >
+              <Boutons to="/tisanes" variant="clear">
                 Découvrir les tisanes
-              </Link>
+              </Boutons>
             </div>
           </div>
         </div>
@@ -98,13 +89,13 @@ export default function Home() {
               Mes activités
             </h2>
 
+            <Divider />
+
             <p className="mt-4 text-sm uppercase tracking-widest text-[#657653]">
               Des plantes sous toutes leurs formes
             </p>
 
-            <div className="w-16 h-px bg-[#657653] mx-auto mt-5" />
-
-            <p className="max-w-2xl mx-auto mt-6 text-sm leading-relaxed">
+            <p className="max-w-2xl mx-auto mt-6 text-sm md:text-base  leading-relaxed">
               À travers Calaminthus, je vous propose différentes façons de
               découvrir, d'apprécier et de partager les richesses du monde
               végétal.
@@ -146,14 +137,18 @@ export default function Home() {
       </section>
 
       {/* PHILOSOPHIE */}
-      <section className="max-w-5xl mx-auto px-6 py-16 md:py-24 text-center">
-        <h2 className="text-3xl md:text-4xl font-serif italic text-[#354B38]">
-          Au rythme des plantes et des saisons
+      <section className="max-w-6xl mx-auto px-6 py-16 md:py-24 text-center">
+        <h2 className="text-3xl md:text-4xl font-serif  text-[#354B38]">
+          Ma philosiphie
         </h2>
 
-        <div className="w-16 h-px bg-[#657653] mx-auto mt-6 mb-8" />
+        <Divider />
 
-        <p className="max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
+        <p className="mt-4 text-sm uppercase tracking-widest text-[#657653]">
+          Au rythme des plantes et des saisons
+        </p>
+
+        <p className="max-w-3xl mt-6 mx-auto text-sm md:text-base leading-relaxed">
           Les récoltes, les créations et les découvertes suivent le rythme de la
           nature. Chaque plante a son histoire, ses particularités et ses
           usages. C'est cette diversité que j'aime explorer et partager à
@@ -166,24 +161,21 @@ export default function Home() {
       </section>
 
       {/* CONTACT / CONCLUSION */}
-      <section className="bg-[#354B38] text-white pt-14 pb-8">
+      <section className="bg-[#354B38] text-white px-1 pt-14 pb-8">
         <div className="max-w-xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-serif italic">
             Une envie, une question ?
           </h2>
 
-          <p className="mt-5 text-sm md:text-base leading-relaxed text-[#E7E8DC]">
+          <p className="mt-5 mb-8 text-sm md:text-base leading-relaxed text-[#E7E8DC]">
             Une question sur les plantes, une envie de tisane personnalisée, un
             projet de création ou envie de participer à un atelier ? Je serai
             ravie d'échanger avec vous !
           </p>
 
-          <Link
-            to="/contact"
-            className="inline-block mt-8 px-8 py-3 rounded-full bg-[#E7E8DC] text-[#354B38] text-sm font-medium hover:bg-white transition-colors"
-          >
+          <Boutons to="/contact" variant="full_bright">
             Me contacter
-          </Link>
+          </Boutons>
         </div>
       </section>
     </main>

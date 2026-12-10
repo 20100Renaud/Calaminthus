@@ -1,13 +1,8 @@
 import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router";
 import { House, Menu, X, ArrowUp } from "lucide-react";
+import links from "../routes";
 import NavButton from "./NavButton";
-
-const links = [
-  { name: "À propos", path: "/a-propos" },
-  { name: "Tisanes", path: "/tisanes" },
-  { name: "Contact", path: "/contact" },
-];
 
 export default function Header({ openMenu, setOpenMenu, hasSections }) {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -43,7 +38,7 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#F4F4ED]/5">
-      {/* Navigation desktop sticky */}
+      {/* Navigation desktop */}
       <div className="hidden sm:block h-[52px]">
         <nav
           aria-label="Navigation principale"
@@ -55,46 +50,36 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
             ${navShadow}
           `}
         >
-          <NavLink to="/" end>
-            {({ isActive }) => (
-              <NavButton
-                active={isActive}
-                size="desktop"
-                variant="desktop"
-                aria-label="Accueil"
-                title="Accueil"
-              >
-                <House size={19} strokeWidth={2} />
-              </NavButton>
-            )}
-          </NavLink>
+          {links.map((link) => {
+            const Icon = link.icon;
 
-          {links.map((link) => (
-            <NavLink key={link.path} to={link.path}>
-              {({ isActive }) => (
-                <NavButton
-                  active={isActive}
-                  size="desktop"
-                  variant="desktop"
-                  className="relative"
-                >
-                  {link.name}
+            return (
+              <NavLink key={link.path} to={link.path} end={link.path === "/"}>
+                {({ isActive }) => (
+                  <NavButton
+                    active={isActive}
+                    size="desktop"
+                    className="relative"
+                    aria-label={link.name}
+                    title={link.name}
+                  >
+                    {Icon ? <Icon size={19} strokeWidth={2} /> : link.name}
 
-                  {isActive && hasSections && (
-                    <span
-                      className="
-                        absolute top-full left-1/2 -translate-x-1/2
-                        w-0 h-0
-                        border-l-[5px] border-l-transparent
-                        border-r-[5px] border-r-transparent
-                        border-t-[5px] border-t-[#354B38]
-                      "
-                    />
-                  )}
-                </NavButton>
-              )}
-            </NavLink>
-          ))}
+                    {isActive && hasSections && (
+                      <span
+                        className="
+                          absolute top-full left-1/2 -translate-x-1/2
+                          w-0 h-0
+                          border-l-[5px] border-l-transparent
+                          border-r-[5px] border-r-transparent
+                          border-t-[5px] border-t-[#354B38]"
+                      />
+                    )}
+                  </NavButton>
+                )}
+              </NavLink>
+            );
+          })}
 
           {/* Retour en haut */}
           <button
@@ -113,7 +98,7 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
               w-9 h-9 rounded-full
               text-[#354B38]
               hover:bg-[#E7E8DC]
-              transition-all duration-300
+              transition-all duration-300 cursor-pointer
               ${
                 showScrollTop
                   ? "opacity-100 pointer-events-auto"
@@ -179,24 +164,25 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <NavLink to="/" end onClick={closeMenu}>
-              {({ isActive }) => (
-                <NavButton active={isActive} className="w-full">
-                  <House size={18} />
-                  Accueil
-                </NavButton>
-              )}
-            </NavLink>
+            {links.map((link) => {
+              const Icon = link.icon;
 
-            {links.map((link) => (
-              <NavLink key={link.path} to={link.path} onClick={closeMenu}>
-                {({ isActive }) => (
-                  <NavButton active={isActive} className="w-full">
-                    {link.name}
-                  </NavButton>
-                )}
-              </NavLink>
-            ))}
+              return (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  end={link.path === "/"}
+                  onClick={closeMenu}
+                >
+                  {({ isActive }) => (
+                    <NavButton active={isActive} className="w-full">
+                      {Icon ? <Icon size={18} /> : link.name}
+                      {Icon ? link.name : null}
+                    </NavButton>
+                  )}
+                </NavLink>
+              );
+            })}
           </div>
         </nav>
       )}

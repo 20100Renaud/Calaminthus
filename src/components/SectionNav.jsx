@@ -109,14 +109,13 @@ export default function SectionNav({ openMenu, setOpenMenu }) {
             shadow-xl
           "
         >
-          <div className="relative max-w-6xl mx-auto px-2 sm:px-4 py-2 sm:py-3">
+          <div className="relative max-w-6xl mx-auto py-1">
             <div className="flex flex-wrap items-center justify-center gap-2">
               {items.map((item) => (
                 <NavButton
                   key={item.id}
                   active={activeSection === item.id}
-                  size="desktop"
-                  variant="desktop"
+                  size="section"
                   as="a"
                   href={`#${item.id}`}
                   onClick={(e) => {
