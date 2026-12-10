@@ -1,22 +1,10 @@
 import { useEffect } from "react";
 import { useSections } from "../contexts/SectionContext";
 import Lauranne from "../assets/images/Lauranne.webp";
-import plantes from "../assets/images/Plantes_sechees.webp";
 import Calamintha_officinalis from "../assets/images/Calamintha_officinalis.webp";
 
 export default function About() {
-  const { setSections } = useSections();
 
-  const sections = [
-    { id: "presentation", label: "Présentation" },
-    { id: "pourquoi", label: "Pourquoi ce nom ?" },
-  ];
-
-  useEffect(() => {
-    setSections(sections);
-
-    return () => setSections([]);
-  }, []);
 
   return (
     <main className="text-[#53604D]">

@@ -1,25 +1,25 @@
 export default function Contact() {
   return (
     <main className="text-[#53604D]">
-      {/* INTRODUCTION */}
-      <section className="max-w-6xl mx-auto px-6 py-6 md:pt-16 text-center">
-        <h1 className="text-4xl md:text-5xl font-serif italic text-[#354B38]">
-          Me contacter
-        </h1>
-
-        <p className="mt-4 text-sm tracking-widest uppercase text-[#657653]">
-          Échangeons autour des plantes
-        </p>
-
-        <div className="w-16 h-px bg-[#657653] mx-auto mt-5" />
-      </section>
-
       {/* CONTACT ET FORMULAIRE */}
-      <section className="pb-16 pt-8 md:pb-20">
+      <section className="pt-8 pb-6 md:pb-10">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
             {/* INFORMATIONS */}
             <div className="space-y-8">
+              {/* INTRODUCTION */}
+              <section className="max-w-6xl mx-auto px-6 pb-6 md:pb-16 text-center">
+                <h1 className="text-4xl md:text-5xl font-serif italic text-[#354B38]">
+                  Me contacter
+                </h1>
+
+                <p className="mt-4 text-sm tracking-widest uppercase text-[#657653]">
+                  Échangeons autour des plantes
+                </p>
+
+                <div className="w-16 h-px bg-[#657653] mx-auto mt-5" />
+              </section>
+
               <div className="space-y-6">
                 <div>
                   <h3 className="font-serif text-lg text-[#354B38]">

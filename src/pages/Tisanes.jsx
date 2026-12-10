@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSections } from "../contexts/SectionContext";
 import tisanesImage from "../assets/images/Tisanes.webp";
 import TeaCard from "../components/TeaCard";
@@ -7,6 +7,7 @@ import { Link } from "react-router";
 
 export default function Tisanes() {
   const { setSections } = useSections();
+const [openTea, setOpenTea] = useState(null);
 
   const sections = [
     { id: "presentation", label: "Présentation" },
@@ -22,7 +23,6 @@ export default function Tisanes() {
 
     return () => setSections([]);
   }, []);
-
 
   return (
     <main className="text-[#53604D]">
@@ -95,9 +95,12 @@ export default function Tisanes() {
             <h2 className="text-3xl font-serif text-[#354B38]">
               De la récolte à la tasse
             </h2>
-            <p className="mt-3 text-sm text-[#657653]">
+
+            <p className="mt-3 text-sm text-[#657653] uppercase">
               Une fabrication artisanale et locale
             </p>
+            
+            <div className="w-16 h-px bg-[#657653] mx-auto mt-5" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -214,9 +217,16 @@ export default function Tisanes() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 items-start gap-4 lg:gap-6">
           {teas.map((tea) => (
-            <TeaCard key={tea.title} tea={tea} />
+            <TeaCard
+              key={tea.title}
+              tea={tea}
+              isOpen={openTea === tea.title}
+              onToggle={() =>
+                setOpenTea(openTea === tea.title ? null : tea.title)
+              }
+            />
           ))}
         </div>
       </section>

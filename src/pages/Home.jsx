@@ -46,15 +46,20 @@ export default function Home() {
             <img
               src={logo}
               alt="Logo Calaminthus"
-              className="w-auto h-24 mx-auto mb-8"
+              className="w-auto h-24 mx-auto"
             />
+            <div className="flex items-center justify-center gap-2">
+              <span className="w-7 h-px bg-[#A4AD91]" />
+              <span className="text-[#657653] text-xs">✧</span>
+              <span className="w-7 h-px bg-[#A4AD91]" />
+            </div>
 
             <h1 className="text-4xl md:text-6xl font-serif italic text-[#354B38] leading-tight">
               Bienvenue chez Calaminthus
             </h1>
 
             <p className="mt-5 text-sm md:text-base tracking-widest uppercase text-[#657653]">
-              Les plantes : le savoir ~ le partage
+              La nature en infusion, le bien-être en harmonie.
             </p>
 
             <div className="w-16 h-px bg-[#657653] mx-auto mt-6 mb-8" />
@@ -84,8 +89,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-
 
       {/* ACTIVITÉS */}
       <section className="bg-[#F4F4ED] py-16 md:py-20">
@@ -170,8 +173,9 @@ export default function Home() {
           </h2>
 
           <p className="mt-5 text-sm md:text-base leading-relaxed text-[#E7E8DC]">
-            Une question sur les plantes, une envie de tisane personnalisée,
-            un projet de création ou envie de participer à un atelier ? Je serai ravie d'échanger avec vous !
+            Une question sur les plantes, une envie de tisane personnalisée, un
+            projet de création ou envie de participer à un atelier ? Je serai
+            ravie d'échanger avec vous !
           </p>
 
           <Link
