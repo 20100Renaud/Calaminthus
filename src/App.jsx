@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import MainLayout from "./layouts/MainLayout";
 import links from "./routes";
+import InstallPWA from "./components/InstallPWA";
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
           ))}
         </Route>
       </Routes>
+      <InstallPWA />
     </BrowserRouter>
   );
 }
