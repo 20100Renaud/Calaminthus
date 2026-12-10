@@ -7,14 +7,13 @@ import { SectionProvider, useSections } from "../contexts/SectionContext";
 
 function LayoutContent() {
   const [openMenu, setOpenMenu] = useState(null);
-  const { setSections, sections } = useSections();
+  const { sections } = useSections();
   const hasSections = sections.length > 0;
   const location = useLocation();
 
   useEffect(() => {
-    setSections([]);
     setOpenMenu(null);
-  }, [location.pathname, setSections]);
+  }, [location.pathname]);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -27,7 +26,6 @@ function LayoutContent() {
       />
 
       <SectionNav openMenu={openMenu} setOpenMenu={setOpenMenu} />
-
 
       <main className="flex-1 w-full bg-[#f4f1e7]">
         <Outlet
