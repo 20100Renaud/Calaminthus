@@ -143,7 +143,7 @@ export default function Tisanes() {
           <div className="flex flex-wrap justify-center gap-4 mt-9">
             <Boutons to="/contact">Me contacter</Boutons>
 
-            <Boutons to="/plantes" variant="clear">
+            <Boutons to="/plantes#recoltes" variant="clear">
               Liste des plantes
             </Boutons>
           </div>

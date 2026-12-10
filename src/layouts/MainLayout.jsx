@@ -40,16 +40,18 @@ function LayoutContent() {
       <footer className="pt-6 pb-20 sm:pb-6 text-center text-sm text-gray-500 bg-[#f4f1e7]">
         <p>
           Calaminthus © 2026 - Tous droits réservés
-          <span className="mx-2">|</span>
-          Développé par{" "}
-          <a
-            href="https://20100renaud.github.io/lun-e/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-gray-700 hover:text-gray-900 underline underline-offset-2 transition-colors"
-          >
-            Lun-e
-          </a>
+          <span className="hidden sm:inline mx-2">|</span>
+          <span className="block sm:inline">
+            Développé par{" "}
+            <a
+              href="https://20100renaud.github.io/lun-e/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-gray-700 hover:text-gray-900 underline underline-offset-2 transition-colors"
+            >
+              Lun-e
+            </a>
+          </span>
         </p>
       </footer>
     </div>
