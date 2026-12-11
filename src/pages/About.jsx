@@ -13,7 +13,7 @@ export default function About() {
         subtitle="Les plantes : le savoir ~ le partage"
       />
 
-      {/* À PROPOS */}
+      {/* PRESENTATION */}
       <Presentation
         image={Lauranne}
         imageAlt="Portrait de Lauranne"

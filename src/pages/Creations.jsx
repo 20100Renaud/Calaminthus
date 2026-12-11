@@ -1,19 +1,21 @@
 import { useEffect } from "react";
-import { useSections } from "../contexts/SectionContext";
+import { useSections } from "../contexts/useSections";
 import Divider from "../components/Divider";
 import PageTitle from "../components/PageTitle";
 import Presentation from "../components/Presentation";
 import creationsImage from "../assets/images/Creations.webp";
 import Boutons from "../components/Boutons";
 
-export default function Creations() {
-  const { setSections } = useSections();
-
-  const sections = [
+const sections = [
     { id: "presentation", label: "Présentation" },
     { id: "creations", label: "Mes créations" },
     { id: "fabrication", label: "Fabrication artisanale" },
   ];
+
+export default function Creations() {
+  const { setSections } = useSections();
+
+
 
   useEffect(() => {
     setSections(sections);
@@ -47,7 +49,7 @@ export default function Creations() {
       {/* CREATIONS */}
       <section
         id="creations"
-        className="max-w-6xl mx-auto px-6 py-16 md:py-20 md:scroll-mt-30"
+        className="max-w-6xl mx-auto px-6 py-16 md:py-20 scroll-mt-10"
       >
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
@@ -100,7 +102,7 @@ export default function Creations() {
       {/* REALISATION */}
       <section
         id="fabrication"
-        className="colored-bloc px-6 py-16 md:py-20 md:scroll-mt-30"
+        className="colored-bloc px-6 py-16 md:py-20"
       >
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">

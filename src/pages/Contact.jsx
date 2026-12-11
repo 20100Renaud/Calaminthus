@@ -6,7 +6,7 @@ export default function Contact() {
       {/* CONTACT ET FORMULAIRE */}
       <section className="pt-8 pb-6 md:pb-10">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+          <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-12 md:gap-16">
             {/* INFORMATIONS */}
             <div className="space-y-8">
               {/* INTRODUCTION */}

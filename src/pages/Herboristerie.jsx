@@ -1,19 +1,19 @@
 import { useEffect } from "react";
-import { useSections } from "../contexts/SectionContext";
+import { useSections } from "../contexts/useSections";
 import Divider from "../components/Divider";
 import PageTitle from "../components/PageTitle";
 import Presentation from "../components/Presentation";
 import HerboristerieImage from "../assets/images/Herboristerie.webp";
 import Boutons from "../components/Boutons";
 
+const sections = [
+  { id: "presentation", label: "Présentation" },
+  { id: "usages", label: "Les usages des plantes" },
+  { id: "approche", label: "Mon approche" },
+];
+
 export default function Herboristerie() {
   const { setSections } = useSections();
-
-  const sections = [
-    { id: "presentation", label: "Présentation" },
-    { id: "usages", label: "Les usages des plantes" },
-    { id: "approche", label: "Mon approche" },
-  ];
 
   useEffect(() => {
     setSections(sections);
@@ -47,7 +47,7 @@ export default function Herboristerie() {
       {/* USAGES */}
       <section
         id="usages"
-        className="max-w-6xl mx-auto px-6 py-16 md:py-20 md:scroll-mt-30"
+        className="max-w-6xl mx-auto px-6 py-16 md:py-20 scroll-mt-10"
       >
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
@@ -84,7 +84,7 @@ export default function Herboristerie() {
       {/* APPROCHE */}
       <section
         id="approche"
-        className="colored-bloc px-6 py-16 md:py-20 md:scroll-mt-30"
+        className="colored-bloc px-6 py-16 md:py-20 scroll-mt-10"
       >
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">

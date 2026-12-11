@@ -53,7 +53,7 @@ export default function Home() {
             />
             <Divider />
 
-            <h1 className="text-4xl md:text-6xl font-serif italic text-[#354B38] leading-tight">
+            <h1 className="text-4xl xl:text-6xl font-serif italic text-[#354B38] leading-tight">
               Bienvenue chez Calaminthus
             </h1>
 
@@ -102,7 +102,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-1 min-[500px]:grid-cols-2 min-[900px]:grid-cols-4 gap-6 items-stretch">
             {activities.map((activity) => (
               <Link
                 key={activity.title}
@@ -139,7 +139,7 @@ export default function Home() {
       {/* PHILOSOPHIE */}
       <section className="max-w-6xl mx-auto px-6 py-16 md:py-24 text-center">
         <h2 className="text-3xl md:text-4xl font-serif  text-[#354B38]">
-          Ma philosiphie
+          Ma philosophie
         </h2>
 
         <Divider />

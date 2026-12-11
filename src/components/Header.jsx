@@ -1,22 +1,20 @@
 import { useState, useEffect } from "react";
-import { NavLink, useLocation } from "react-router";
-import { House, Menu, X, ArrowUp } from "lucide-react";
+import { NavLink, useNavigate } from "react-router";
+import { Menu, X, ArrowUp } from "lucide-react";
 import links from "../routes";
 import NavButton from "./NavButton";
 
 export default function Header({ openMenu, setOpenMenu, hasSections }) {
+  const navigate = useNavigate();
   const [showScrollTop, setShowScrollTop] = useState(false);
-
   const isOpen = openMenu === "main";
-  const location = useLocation();
 
-  // Ombre uniquement si aucune navigation de sections n'existe
-  const navShadow = hasSections ? "" : "shadow-md border-b border-[#D8DDCE]";
-
+  // Ouverture du menu
   const toggleMenu = () => {
     setOpenMenu(isOpen ? null : "main");
   };
 
+  // Fermeture du menu
   const closeMenu = () => setOpenMenu(null);
 
   // Affichage de la flèche après 150px de scroll
@@ -36,10 +34,29 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
     };
   }, []);
 
+  // Gestion de la navigation
+  const [isNavigating, setIsNavigating] = useState(false);
+
+  const navigateWithTransition = (e, path) => {
+    e.preventDefault();
+
+    if (isNavigating) return;
+
+    setIsNavigating(true);
+
+    window.dispatchEvent(new Event("page-navigation-start"));
+
+    setTimeout(() => {
+      closeMenu();
+      navigate(path);
+      setIsNavigating(false);
+    }, 200);
+  };
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#F4F4ED]/5">
+    <header className="sticky top-0 z-[70] w-full bg-[#F4F4ED]/5 border-b border-[#F4F4ED]">
       {/* Navigation desktop */}
-      <div className="hidden sm:block h-[52px]">
+      <div className="hidden min-[750px]:block h-[52px]">
         <nav
           aria-label="Navigation principale"
           className={`
@@ -47,7 +64,7 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
             flex items-center justify-center gap-3
             bg-[#F4F4ED]/95 py-2
             transition-shadow duration-300
-            ${navShadow}
+            shadow-md border-b border-[#D8DDCE]
           `}
         >
           {links.map((link) => {
@@ -96,8 +113,8 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
               absolute right-6
               flex items-center justify-center
               w-9 h-9 rounded-full
-              text-[#354B38]
-              hover:bg-[#E7E8DC]
+              bg-[#354B38] text-white
+              hover:bg-[#435D46]
               transition-all duration-300 cursor-pointer
               ${
                 showScrollTop
@@ -118,7 +135,7 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
           aria-label="Ouvrir le menu"
           aria-expanded={false}
           className="
-            sm:hidden fixed top-3 right-3 z-[70]
+            min-[750px]:hidden fixed top-3 left-3 z-[80]
             p-3 rounded-full
             bg-[#354B38] text-white shadow-lg
             transition-all duration-300
@@ -134,7 +151,7 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
           type="button"
           aria-label="Fermer le menu"
           onClick={closeMenu}
-          className="sm:hidden fixed inset-0 z-[60] bg-black/20 backdrop-blur-sm"
+          className="min-[750px]:hidden fixed inset-0 z-[85] bg-black/20 backdrop-blur"
         />
       )}
 
@@ -143,7 +160,7 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
         <nav
           aria-label="Navigation principale mobile"
           className={`
-            sm:hidden fixed top-4 left-4 right-4 z-[70]
+            min-[750px]:hidden fixed top-2 left-4 right-4 z-[90]
             rounded-2xl border border-[#D8DDCE]
             bg-[#F4F4ED] p-3
             ${hasSections ? "" : "shadow-xl"}
@@ -172,7 +189,7 @@ export default function Header({ openMenu, setOpenMenu, hasSections }) {
                   key={link.path}
                   to={link.path}
                   end={link.path === "/"}
-                  onClick={closeMenu}
+                  onClick={(e) => navigateWithTransition(e, link.path)}
                 >
                   {({ isActive }) => (
                     <NavButton active={isActive} className="w-full">

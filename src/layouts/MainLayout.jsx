@@ -1,19 +1,33 @@
-import { useState, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { Outlet, useLocation } from "react-router";
 import Header from "../components/Header";
 import ScrollToTop from "../components/ScrollToTop";
 import SectionNav from "../components/SectionNav";
-import { SectionProvider, useSections } from "../contexts/SectionContext";
+import { SectionProvider } from "../contexts/SectionProvider";
+import { useSections } from "../contexts/useSections";
 
 function LayoutContent() {
-  const [openMenu, setOpenMenu] = useState(null);
   const { sections } = useSections();
   const hasSections = sections.length > 0;
   const location = useLocation();
 
-  useEffect(() => {
-    setOpenMenu(null);
-  }, [location.pathname]);
+  const [menuState, setMenuState] = useState({
+    pathname: location.pathname,
+    value: null,
+  });
+
+  const openMenu =
+    menuState.pathname === location.pathname ? menuState.value : null;
+
+  const setOpenMenu = useCallback(
+    (value) => {
+      setMenuState({
+        pathname: location.pathname,
+        value,
+      });
+    },
+    [location.pathname],
+  );
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -36,7 +50,7 @@ function LayoutContent() {
         />
       </main>
 
-      <footer className="pt-6 pb-20 sm:pb-6 text-center text-sm text-gray-500 bg-[#f4f1e7]">
+      <footer className="pt-6 pb-6 text-center text-sm text-gray-500 bg-[#f4f1e7]">
         <p>
           Calaminthus © 2026 - Tous droits réservés
           <span className="hidden sm:inline mx-2">|</span>

@@ -1,19 +1,19 @@
 import { useEffect } from "react";
-import { useSections } from "../contexts/SectionContext";
+import { useSections } from "../contexts/useSections";
 import Divider from "../components/Divider";
 import PageTitle from "../components/PageTitle";
 import Presentation from "../components/Presentation";
 import plantesImage from "../assets/images/Plantes.webp";
 import { plants } from "../data/teas";
 
+const sections = [
+  { id: "presentation", label: "Présentation" },
+  { id: "fabrication", label: "Fabrication" },
+  { id: "recoltes", label: "Les plantes utilisées" },
+];
+
 export default function Plantes() {
   const { setSections } = useSections();
-
-  const sections = [
-    { id: "presentation", label: "Présentation" },
-    { id: "fabrication", label: "Fabrication" },
-    { id: "recoltes", label: "Les plantes utilisées" },
-  ];
 
   useEffect(() => {
     setSections(sections);
@@ -45,7 +45,7 @@ export default function Plantes() {
       />
 
       {/* FABRICATION */}
-      <section id="fabrication" className="md:scroll-mt-42 py-14">
+      <section id="fabrication" className="scroll-mt-10 md:scroll-mt-20 py-14">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-serif text-[#354B38]">
@@ -121,7 +121,7 @@ export default function Plantes() {
       {/* PLANTES UTILISES */}
       <section
         id="recoltes"
-        className="colored-bloc  mx-auto px-6 py-16 md:py-20 scroll-mt-30"
+        className="colored-bloc mx-auto px-6 py-16 md:py-20 scroll-mt-10"
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
@@ -134,7 +134,7 @@ export default function Plantes() {
             </p>
           </div>
           <div className="rounded-2xl bg-[#E7E8DC] border border-[#D8DDCE] p-6 md:p-10">
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
+            <ul className="grid grid-cols-1 min-[670px]:grid-cols-2 min-[1003px]:grid-cols-3 gap-x-8 gap-y-3">
               {plants.map((plant) => (
                 <li
                   key={plant}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSections } from "../contexts/SectionContext";
+import { useSections } from "../contexts/useSections";
 import PageTitle from "../components/PageTitle";
 import Presentation from "../components/Presentation";
 import tisanes_presentation from "../assets/images/Tisane_presentation.webp";
@@ -8,16 +8,17 @@ import TeaCard from "../components/TeaCard";
 import Boutons from "../components/Boutons";
 import { teas } from "../data/teas";
 
+const sections = [
+  { id: "presentation", label: "Présentation" },
+  { id: "melanges", label: "Mes mélanges" },
+  { id: "tarifs", label: "Tarifs" },
+
+  { id: "sur-mesure", label: "Sur mesure" },
+];
+
 export default function Tisanes() {
   const { setSections } = useSections();
   const [openTea, setOpenTea] = useState(null);
-
-  const sections = [
-    { id: "presentation", label: "Présentation" },
-    { id: "tarifs", label: "Tarifs" },
-    { id: "melanges", label: "Mes mélanges" },
-    { id: "sur-mesure", label: "Sur mesure" },
-  ];
 
   useEffect(() => {
     setSections(sections);
@@ -51,7 +52,7 @@ export default function Tisanes() {
       {/* MELANGES */}
       <section
         id="melanges"
-        className="mx-auto md:scroll-mt-30 mx-auto px-6 py-14 md:py-16"
+        className="mx-auto scroll-mt-10 md:scroll-mt-20 mx-auto px-6 py-14 md:py-16"
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
@@ -86,7 +87,7 @@ export default function Tisanes() {
       {/* TARIFS */}
       <section
         id="tarifs"
-        className="colored-bloc md:scroll-mt-42 px-6 py-16 md:pt-20 md:py-20"
+        className="colored-bloc scroll-mt-10 md:scroll-mt-20 px-6 py-16 md:pt-20 md:py-20"
       >
         <div className=" max-w-4xl mx-auto rounded-2xl border border-[#D8DDCE] bg-[#E7E8DC] p-7 md:p-9 text-center">
           <h2 className="text-2xl font-serif text-[#354B38]">Les tarifs</h2>
@@ -118,10 +119,7 @@ export default function Tisanes() {
       </section>
 
       {/* TISANES SUR MESURE */}
-      <section
-        id="sur-mesure"
-        className="scroll-mt-12 md:scroll-mt-32 py-16 md:py-20"
-      >
+      <section id="sur-mesure" className="md:scroll-mt-32 py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-serif italic text-[#354B38]">
             Une tisane sur mesure ?
