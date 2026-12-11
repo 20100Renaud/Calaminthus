@@ -26,9 +26,9 @@ export default function InstallPWA() {
   if (!showInstall) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 z-[9999]">
-      <div className="rounded-2xl bg-[#354B38] p-5 text-[#F4F1E7] shadow-xl">
-        <div className="flex items-start justify-between gap-3">
+    <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 w-fit z-[9999] text-[#F4F1E7]">
+      <div className="flex flex-col items-center rounded-2xl bg-[#354B38] p-5 shadow-xl text-center w-fit">
+        <div className="gap-3">
           <div>
             <h3 className="text-lg font-semibold">Installer Calaminthus</h3>
 
@@ -36,14 +36,6 @@ export default function InstallPWA() {
               Retrouvez Calaminthus directement sur votre écran d'accueil.
             </p>
           </div>
-
-          <button
-            onClick={() => setShowInstall(false)}
-            aria-label="Fermer"
-            className="text-xl"
-          >
-            ×
-          </button>
         </div>
 
         {isIOS && (
@@ -66,11 +58,19 @@ export default function InstallPWA() {
 
         <button
           onClick={() => setShowInstall(false)}
-          className="mt-5 w-full rounded-xl bg-[#F4F1E7] px-4 py-3 font-semibold text-[#354B38]"
+          className="mt-5 w-fit rounded-xl bg-[#F4F1E7] px-4 py-3 font-semibold text-[#354B38]"
         >
           J'ai compris
         </button>
       </div>
+
+      <button
+        onClick={() => setShowInstall(false)}
+        aria-label="Fermer"
+        className="absolute top-2 right-4 text-xl"
+      >
+        ×
+      </button>
     </div>
   );
 }

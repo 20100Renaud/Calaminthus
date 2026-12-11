@@ -4,7 +4,6 @@ import Header from "../components/Header";
 import ScrollToTop from "../components/ScrollToTop";
 import SectionNav from "../components/SectionNav";
 import { SectionProvider, useSections } from "../contexts/SectionContext";
-import filigrane from "../assets/images/Filigrane.webp";
 
 function LayoutContent() {
   const [openMenu, setOpenMenu] = useState(null);

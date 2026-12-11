@@ -7,7 +7,7 @@
     "dev": "vite --open",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "npm run build && vite preview --open"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
